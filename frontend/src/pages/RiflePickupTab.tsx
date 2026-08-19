@@ -27,8 +27,6 @@ export default function RiflePickupTab() {
   const [activity, setActivity] = useState<HistoryEntry[]>([]);
   const [loadingActivity, setLoadingActivity] = useState(true);
 
-  const [showManual, setShowManual] = useState(false);
-  const [manualSearch, setManualSearch] = useState("");
   const [busyCadetId, setBusyCadetId] = useState<number | null>(null);
 
   const scanInputRef = useRef<HTMLInputElement>(null);
@@ -100,9 +98,8 @@ export default function RiflePickupTab() {
     refreshAll();
   }
 
-  async function submitScan(e: React.FormEvent) {
-    e.preventDefault();
-    const value = scanValue.trim();
+  async function performScan(rawValue: string) {
+    const value = rawValue.trim();
     setScanValue("");
     if (!value) return;
     setScanning(true);
@@ -116,6 +113,20 @@ export default function RiflePickupTab() {
       focusScan();
     }
   }
+
+  async function submitScan(e: React.FormEvent) {
+    e.preventDefault();
+    await performScan(scanValue);
+  }
+
+  // IDs are 6 digits; auto-submit as soon as the 6th digit lands so the
+  // cadet never has to press Enter after a scan (or a manually typed ID).
+  useEffect(() => {
+    if (!scanning && scanValue.trim().length === 6) {
+      performScan(scanValue);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scanValue, scanning]);
 
   async function resolveUnmatched(cadetId: number) {
     if (!unmatchedScanId) return;
@@ -131,24 +142,8 @@ export default function RiflePickupTab() {
     }
   }
 
-  async function manualToggle(cadetId: number) {
-    setBusyCadetId(cadetId);
-    try {
-      const result = await riflePickupApi.manual(cadetId);
-      handleResult(result);
-    } catch (err) {
-      setBanner({ kind: "error", message: err instanceof ApiError ? err.message : "Failed to check in/out." });
-    } finally {
-      setBusyCadetId(null);
-    }
-  }
-
   const resolveMatches = cadets.filter((c) =>
     `${c.first_name} ${c.last_name}`.toLowerCase().includes(resolveSearch.trim().toLowerCase()),
-  );
-
-  const manualMatches = cadets.filter((c) =>
-    `${c.first_name} ${c.last_name}`.toLowerCase().includes(manualSearch.trim().toLowerCase()),
   );
 
   return (
@@ -164,7 +159,7 @@ export default function RiflePickupTab() {
 
       <div className="rounded-lg border border-slate-200 bg-white p-5">
         <form onSubmit={submitScan}>
-          <label className="block text-xs font-medium text-slate-600">Scan ID (or type it and press Enter)</label>
+          <label className="block text-xs font-medium text-slate-600">Scan ID</label>
           <input
             ref={scanInputRef}
             value={scanValue}
@@ -218,55 +213,15 @@ export default function RiflePickupTab() {
                 </button>
               ))}
             </div>
-            <button onClick={() => setUnmatchedScanId(null)} className="mt-2 text-xs font-medium text-slate-500 hover:text-slate-800">
+            <button
+              onClick={() => {
+                setUnmatchedScanId(null);
+                focusScan();
+              }}
+              className="mt-2 text-xs font-medium text-slate-500 hover:text-slate-800"
+            >
               Cancel
             </button>
-          </div>
-        )}
-      </div>
-
-      <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 bg-white">
-        <button
-          onClick={() => setShowManual((v) => !v)}
-          className="flex w-full items-center justify-between px-4 py-3 text-left font-semibold text-slate-900 hover:bg-slate-50"
-        >
-          <span>Lost or forgot their ID? Look up by name</span>
-          <span className="text-slate-400">{showManual ? "▲" : "▼"}</span>
-        </button>
-        {showManual && (
-          <div className="border-t border-slate-200 p-4">
-            <input
-              value={manualSearch}
-              onChange={(e) => setManualSearch(e.target.value)}
-              placeholder="Search cadets by name…"
-              className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
-            />
-            <div className="mt-2 max-h-72 space-y-1 overflow-y-auto">
-              {manualMatches.map((c) => {
-                const hasInfantryRifle = c.rifle?.type === "infantry_rifle";
-                return (
-                  <div
-                    key={c.id}
-                    className="flex items-center justify-between rounded-md border border-slate-200 px-2.5 py-1.5 text-sm"
-                  >
-                    <span>
-                      {c.first_name} {c.last_name}
-                      <span className="ml-2 text-xs text-slate-500">
-                        Co. {c.company} · {formatPosition(c.position)}
-                      </span>
-                      {hasInfantryRifle && <span className="ml-2 text-xs font-semibold text-slate-700">{c.rifle!.tag}</span>}
-                    </span>
-                    <button
-                      disabled={busyCadetId !== null}
-                      onClick={() => manualToggle(c.id)}
-                      className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-                    >
-                      {hasInfantryRifle ? "Check In" : "Check Out"}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
           </div>
         )}
       </div>
