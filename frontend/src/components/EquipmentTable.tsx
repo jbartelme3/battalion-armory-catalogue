@@ -25,7 +25,7 @@ export default function EquipmentTable({
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500">
+            <tr className="border-b border-field-200 text-left text-xs font-semibold text-field-500">
               <th className="py-2 pr-3">Tag</th>
               <th className="py-2 pr-3">Condition</th>
               <th className="py-2 pr-3">Owner</th>
@@ -40,7 +40,7 @@ export default function EquipmentTable({
           <tbody>
             {items.length === 0 && (
               <tr>
-                <td colSpan={7} className="py-4 text-sm text-slate-400">
+                <td colSpan={7} className="py-4 text-sm text-field-400">
                   No items yet.
                 </td>
               </tr>
@@ -52,7 +52,7 @@ export default function EquipmentTable({
         </table>
       </div>
 
-      <button onClick={() => setShowAdd((v) => !v)} className="mt-3 text-sm font-semibold text-slate-700 hover:text-slate-900">
+      <button onClick={() => setShowAdd((v) => !v)} className="mt-3 text-sm font-semibold text-field-700 hover:text-field-900">
         {showAdd ? "Cancel" : "+ Add item"}
       </button>
 
@@ -140,9 +140,9 @@ function Row({ item, onChanged, onOpenDetail }: { item: EquipmentItem; onChanged
     (item.type === "bayonet" && item.has_sheath === false) || (item.type === "dress_cover" && item.has_pompom === false);
 
   return (
-    <tr className="border-b border-slate-100">
+    <tr className="border-b border-field-100">
       <td className="py-2 pr-3">
-        <button onClick={onOpenDetail} className="font-medium text-slate-800 hover:underline">
+        <button onClick={onOpenDetail} className="font-medium text-field-800 hover:underline">
           {item.tag}
         </button>
         {error && <p className="text-xs text-red-600">{error}</p>}
@@ -155,7 +155,7 @@ function Row({ item, onChanged, onOpenDetail }: { item: EquipmentItem; onChanged
             value={item.manual_condition}
             disabled={saving}
             onChange={(e) => updateCondition(e.target.value as Condition)}
-            className="rounded-md border border-slate-300 px-1.5 py-1 text-xs"
+            className="rounded-md border border-field-300 px-1.5 py-1 text-xs"
           >
             {CONDITIONS.map((c) => (
               <option key={c} value={c}>
@@ -165,8 +165,8 @@ function Row({ item, onChanged, onOpenDetail }: { item: EquipmentItem; onChanged
           </select>
         )}
       </td>
-      <td className="py-2 pr-3 text-slate-600">{item.owner_name ?? <span className="text-slate-400">Unassigned</span>}</td>
-      <td className="py-2 pr-3 text-slate-500">{item.owner_company ?? "–"}</td>
+      <td className="py-2 pr-3 text-field-600">{item.owner_name ?? <span className="text-field-400">Unassigned</span>}</td>
+      <td className="py-2 pr-3 text-field-500">{item.owner_company ?? "–"}</td>
       {item.type === "bayonet" && (
         <td className="py-2 pr-3">
           <input
@@ -193,7 +193,7 @@ function Row({ item, onChanged, onOpenDetail }: { item: EquipmentItem; onChanged
             defaultValue={item.size ?? ""}
             disabled={saving}
             onBlur={(e) => e.target.value !== (item.size ?? "") && updateSize(e.target.value)}
-            className="w-16 rounded-md border border-slate-300 px-1.5 py-1 text-xs"
+            className="w-16 rounded-md border border-field-300 px-1.5 py-1 text-xs"
           />
         </td>
       )}
@@ -208,7 +208,7 @@ function Row({ item, onChanged, onOpenDetail }: { item: EquipmentItem; onChanged
         </td>
       )}
       <td className="py-2 pr-3 text-right">
-        <button onClick={remove} disabled={saving} className="text-xs font-medium text-slate-400 hover:text-red-600">
+        <button onClick={remove} disabled={saving} className="text-xs font-medium text-field-400 hover:text-red-600">
           Remove
         </button>
       </td>
@@ -250,7 +250,7 @@ function AddItemForm({ type, onCreated }: { type: EquipmentType; onCreated: () =
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-2 flex flex-wrap items-end gap-2 rounded-md border border-slate-200 bg-slate-50 p-3">
+    <form onSubmit={handleSubmit} className="mt-2 flex flex-wrap items-end gap-2 rounded-md border border-field-200 bg-field-50 p-3">
       <TagInput
         type={type}
         number={number}
@@ -263,12 +263,12 @@ function AddItemForm({ type, onCreated }: { type: EquipmentType; onCreated: () =
       />
       {type === "dress_jacket" && (
         <div>
-          <label className="block text-xs font-medium text-slate-600">Size</label>
-          <input value={size} onChange={(e) => setSize(e.target.value)} className="mt-1 w-20 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm" />
+          <label className="block text-xs font-medium text-field-600">Size</label>
+          <input value={size} onChange={(e) => setSize(e.target.value)} className="mt-1 w-20 rounded-md border border-field-300 px-2.5 py-1.5 text-sm" />
         </div>
       )}
       {type === "infantry_rifle" && (
-        <label className="flex items-center gap-2 pb-2 text-sm text-slate-700">
+        <label className="flex items-center gap-2 pb-2 text-sm text-field-700">
           <input type="checkbox" checked={isPsRifle} onChange={(e) => setIsPsRifle(e.target.checked)} />
           PS Rifle
         </label>
@@ -276,7 +276,7 @@ function AddItemForm({ type, onCreated }: { type: EquipmentType; onCreated: () =
       <button
         type="submit"
         disabled={submitting}
-        className="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+        className="rounded-md bg-inf-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-inf-800 disabled:opacity-50"
       >
         {submitting ? "Adding…" : "Add"}
       </button>

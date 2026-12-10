@@ -27,20 +27,20 @@ export default function HomeNotices() {
   return (
     <a
       href="#/adjutant/orders"
-      className="block rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 hover:border-blue-300"
+      className="block rounded-lg border border-inf-200 bg-inf-50 px-4 py-3 hover:border-inf-300"
     >
-      <div className="text-xs font-semibold uppercase tracking-wide text-blue-800">
+      <div className="text-xs font-semibold text-inf-800">
         {orders.length} {orders.length === 1 ? "order or notice" : "orders & notices"} in effect
       </div>
       <ul className="mt-1 space-y-0.5">
         {orders.slice(0, 3).map((r) => (
-          <li key={r.id} className="truncate text-sm text-slate-800">
+          <li key={r.id} className="truncate text-sm text-field-800">
             <span className="font-semibold">{String(r.data.title)}</span>
-            <span className="text-xs text-slate-500"> · {r.data.audience ? `Company ${r.data.audience}` : "Battalion"}</span>
+            <span className="text-xs text-field-500"> · {r.data.audience ? `Company ${r.data.audience}` : "Battalion"}</span>
           </li>
         ))}
       </ul>
-      {orders.length > 3 && <div className="mt-0.5 text-xs text-blue-800">+{orders.length - 3} more</div>}
+      {orders.length > 3 && <div className="mt-0.5 text-xs text-inf-800">+{orders.length - 3} more</div>}
     </a>
   );
 }

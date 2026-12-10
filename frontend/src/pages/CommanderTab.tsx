@@ -31,11 +31,11 @@ function plural(n: number, word: string, pluralWord = `${word}s`): string {
 
 function Card({ title, href, children }: { title: string; href?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-4">
+    <section className="rounded-lg border border-field-200 bg-white p-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+        <h3 className="text-sm font-bold text-field-900">{title}</h3>
         {href && (
-          <a href={href} className="text-xs text-slate-500 underline hover:text-slate-800">
+          <a href={href} className="text-xs text-field-500 underline hover:text-field-800">
             Open
           </a>
         )}
@@ -56,7 +56,7 @@ export default function CommanderTab() {
   }, []);
 
   if (error) return <p className="text-sm text-red-600">{error}</p>;
-  if (!data) return <p className="text-sm text-slate-400">Loading…</p>;
+  if (!data) return <p className="text-sm text-field-400">Loading…</p>;
 
   const today = todayIso();
   const { weeks, records, ncs, roster } = data;
@@ -121,8 +121,8 @@ export default function CommanderTab() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-bold text-slate-900">Battalion Overview</h2>
-        <p className="mt-0.5 text-xs text-slate-500">Performance, discipline and accountability across every section. {formatDay(today)}.</p>
+        <h2 className="text-lg font-bold text-field-900">Battalion Overview</h2>
+        <p className="mt-0.5 text-xs text-field-500">Performance, discipline and accountability across every section. {formatDay(today)}.</p>
       </div>
 
       <Card title="Needs attention">
@@ -132,7 +132,7 @@ export default function CommanderTab() {
           <ul className="space-y-1.5">
             {actions.map((a) => (
               <li key={a.text}>
-                <a href={a.href} className="flex items-start gap-2 text-sm text-slate-800 hover:underline">
+                <a href={a.href} className="flex items-start gap-2 text-sm text-field-800 hover:underline">
                   <span className={`mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full ${a.tone === "red" ? "bg-red-500" : "bg-amber-400"}`} aria-hidden />
                   <span>
                     <span className="sr-only">{a.tone === "red" ? "Urgent: " : "Attention: "}</span>
@@ -148,17 +148,17 @@ export default function CommanderTab() {
       <div className="grid gap-4 md:grid-cols-2">
         {current && (
           <Card title="Battalion Banner" href="#/sergeant-major/banner">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-field-500">
               {current.status === "open" ? "This week so far" : "Latest week"} · {weekLabel(current)}
             </p>
             <div className="mt-1 grid grid-cols-3 gap-2 text-center">
               {BANNER_COMPANIES.map((c) => {
                 const s = effectiveStandings(current);
                 return (
-                  <div key={c} className={`rounded-md py-2 ${s.places[c] === 1 ? "bg-amber-100" : "bg-slate-50"}`}>
-                    <div className="text-xs text-slate-500">Company {c}</div>
-                    <div className="text-base font-bold text-slate-900">{ordinal(s.places[c])}</div>
-                    <div className="text-[11px] text-slate-500">
+                  <div key={c} className={`rounded-md py-2 ${s.places[c] === 1 ? "bg-amber-100" : "bg-field-50"}`}>
+                    <div className="text-xs text-field-500">Company {c}</div>
+                    <div className="text-base font-bold text-field-900">{ordinal(s.places[c])}</div>
+                    <div className="text-[11px] text-field-500">
                       {s.scores[c]} pts · {wins[c]} banner{wins[c] === 1 ? "" : "s"}
                     </div>
                   </div>
@@ -166,7 +166,7 @@ export default function CommanderTab() {
               })}
             </div>
             {lastFinal && (
-              <p className="mt-2 text-xs text-slate-600">
+              <p className="mt-2 text-xs text-field-600">
                 Last banner: <span className="font-semibold">{effectiveStandings(lastFinal).winners.map((c) => `Company ${c}`).join(" & ")}</span> (
                 {weekLabel(lastFinal)})
               </p>
@@ -177,7 +177,7 @@ export default function CommanderTab() {
         <Card title="Discipline & accountability this season" href="#/sergeant-major/trends">
           <table className="w-full text-sm" style={{ fontVariantNumeric: "tabular-nums" }}>
             <thead>
-              <tr className="text-xs text-slate-500">
+              <tr className="text-xs text-field-500">
                 <th className="py-1 text-left font-semibold" />
                 {BANNER_COMPANIES.map((c) => (
                   <th key={c} className="w-14 py-1 text-right font-semibold">
@@ -192,7 +192,7 @@ export default function CommanderTab() {
                 { key: "accountability", label: "Late / absent (pts)" },
                 { key: "bed_checks", label: "Bed check gigs" },
               ].map((row) => (
-                <tr key={row.key} className="border-t border-slate-100 text-slate-700">
+                <tr key={row.key} className="border-t border-field-100 text-field-700">
                   <td className="py-1">{row.label}</td>
                   {BANNER_COMPANIES.map((c) => (
                     <td key={c} className="py-1 text-right">
@@ -201,7 +201,7 @@ export default function CommanderTab() {
                   ))}
                 </tr>
               ))}
-              <tr className="border-t border-slate-100 text-slate-700">
+              <tr className="border-t border-field-100 text-field-700">
                 <td className="py-1">Latest morale</td>
                 {BANNER_COMPANIES.map((c) => {
                   const latest = records.morale
@@ -214,7 +214,7 @@ export default function CommanderTab() {
                   );
                 })}
               </tr>
-              <tr className="border-t border-slate-100 text-slate-700">
+              <tr className="border-t border-field-100 text-field-700">
                 <td className="py-1">Unexcused absences (1SG)</td>
                 {BANNER_COMPANIES.map((c) => (
                   <td key={c} className="py-1 text-right">
@@ -224,7 +224,7 @@ export default function CommanderTab() {
                   </td>
                 ))}
               </tr>
-              <tr className="border-t border-slate-100 text-slate-500">
+              <tr className="border-t border-field-100 text-field-500">
                 <td className="py-1">Strength (roster)</td>
                 {BANNER_COMPANIES.map((c) => (
                   <td key={c} className="py-1 text-right">
@@ -234,18 +234,18 @@ export default function CommanderTab() {
               </tr>
             </tbody>
           </table>
-          <p className="mt-1 text-[11px] text-slate-400">From banner scores, morale reports and First Sergeant's reports for {season ?? "this season"}.</p>
+          <p className="mt-1 text-[11px] text-field-400">From banner scores, morale reports and First Sergeant's reports for {season ?? "this season"}.</p>
         </Card>
 
         <Card title="Orders & notices in effect" href="#/adjutant/orders">
           {activeOrders.length === 0 ? (
-            <p className="text-sm text-slate-500">None in effect.</p>
+            <p className="text-sm text-field-500">None in effect.</p>
           ) : (
             <ul className="space-y-1.5">
               {activeOrders.map((r) => (
                 <li key={r.id} className="text-sm">
-                  <span className="font-semibold text-slate-800">{String(r.data.title)}</span>
-                  <span className="text-xs text-slate-500">
+                  <span className="font-semibold text-field-800">{String(r.data.title)}</span>
+                  <span className="text-xs text-field-500">
                     {" "}
                     · {r.data.audience ? `C${r.data.audience}` : "Battalion"}
                     {r.data.expires ? ` · until ${formatDay(String(r.data.expires))}` : ""}
@@ -254,21 +254,21 @@ export default function CommanderTab() {
               ))}
             </ul>
           )}
-          {upcomingOrders.length > 0 && <p className="mt-1 text-xs text-blue-700">{upcomingOrders.length} more take effect soon.</p>}
+          {upcomingOrders.length > 0 && <p className="mt-1 text-xs text-inf-700">{upcomingOrders.length} more take effect soon.</p>}
         </Card>
 
         <Card title="Training this week" href="#/operations/training">
           {upcomingTraining.length === 0 ? (
-            <p className="text-sm text-slate-500">Nothing scheduled in the next 7 days.</p>
+            <p className="text-sm text-field-500">Nothing scheduled in the next 7 days.</p>
           ) : (
             <ul className="space-y-1.5">
               {upcomingTraining.map((r) => (
-                <li key={r.id} className="text-sm text-slate-800">
-                  <span className="text-xs text-slate-500">
+                <li key={r.id} className="text-sm text-field-800">
+                  <span className="text-xs text-field-500">
                     {formatDay(String(r.data.date))}
                     {r.data.time ? ` ${r.data.time}` : ""} ·{" "}
                   </span>
-                  {String(r.data.title)} <span className="text-xs text-slate-500">({String(r.data.event)})</span>
+                  {String(r.data.title)} <span className="text-xs text-field-500">({String(r.data.event)})</span>
                 </li>
               ))}
             </ul>
@@ -277,15 +277,15 @@ export default function CommanderTab() {
 
         <div className="grid grid-cols-2 gap-3">
           <Card title="Supply" href="#/supply/work-orders">
-            <p className="text-2xl font-bold text-slate-900">{openWorkOrders.length}</p>
-            <p className="text-xs text-slate-500">open work order{openWorkOrders.length === 1 ? "" : "s"}</p>
+            <p className="text-2xl font-bold text-field-900">{openWorkOrders.length}</p>
+            <p className="text-xs text-field-500">open work order{openWorkOrders.length === 1 ? "" : "s"}</p>
           </Card>
           <Card title="New cadets" href="#/adjutant/ncs">
-            <p className="text-2xl font-bold text-slate-900">
+            <p className="text-2xl font-bold text-field-900">
               {invited}
-              <span className="text-sm font-normal text-slate-500">/{ncs.length}</span>
+              <span className="text-sm font-normal text-field-500">/{ncs.length}</span>
             </p>
-            <p className="text-xs text-slate-500">invited to boards</p>
+            <p className="text-xs text-field-500">invited to boards</p>
           </Card>
         </div>
       </div>

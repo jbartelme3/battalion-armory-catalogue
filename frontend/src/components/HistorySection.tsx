@@ -37,23 +37,23 @@ export default function HistorySection({
   }
 
   return (
-    <div className="mt-5 overflow-hidden rounded-lg border border-slate-200">
+    <div className="mt-5 overflow-hidden rounded-lg border border-field-200">
       <button
         onClick={toggle}
-        className="flex w-full items-center justify-between px-4 py-2.5 text-left text-sm font-semibold text-slate-900 hover:bg-slate-50"
+        className="flex w-full items-center justify-between px-4 py-2.5 text-left text-sm font-semibold text-field-900 hover:bg-field-50"
       >
         <span>History</span>
-        <span className="text-slate-400">{open ? "▲" : "▼"}</span>
+        <span className="text-field-400">{open ? "▲" : "▼"}</span>
       </button>
 
       {open && (
-        <div className="border-t border-slate-200">
-          {loading && <p className="px-4 py-3 text-sm text-slate-400">Loading…</p>}
-          {!loading && entries.length === 0 && <p className="px-4 py-3 text-sm text-slate-400">No history yet.</p>}
+        <div className="border-t border-field-200">
+          {loading && <p className="px-4 py-3 text-sm text-field-400">Loading…</p>}
+          {!loading && entries.length === 0 && <p className="px-4 py-3 text-sm text-field-400">No history yet.</p>}
           {!loading && entries.length > 0 && (
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500">
+                <tr className="border-b border-field-200 text-left text-xs font-semibold text-field-500">
                   <th className="px-4 py-2">{variant === "cadet" ? "Item" : "Cadet"}</th>
                   <th className="px-4 py-2">Checked out</th>
                   <th className="px-4 py-2">Checked in</th>
@@ -61,8 +61,8 @@ export default function HistorySection({
               </thead>
               <tbody>
                 {entries.map((entry) => (
-                  <tr key={entry.id} className="border-b border-slate-100 last:border-b-0">
-                    <td className="px-4 py-2 text-slate-800">
+                  <tr key={entry.id} className="border-b border-field-100 last:border-b-0">
+                    <td className="px-4 py-2 text-field-800">
                       {variant === "cadet" ? (
                         <>
                           {EQUIPMENT_TYPE_LABELS[entry.equipment_type]}{" "}
@@ -70,13 +70,13 @@ export default function HistorySection({
                         </>
                       ) : (
                         <>
-                          {entry.cadet_name} <span className="text-xs text-slate-400">(Co. {entry.cadet_company})</span>
+                          {entry.cadet_name} <span className="text-xs text-field-400">(Co. {entry.cadet_company})</span>
                         </>
                       )}
                     </td>
-                    <td className="px-4 py-2 text-slate-500">{formatDateTime(entry.checked_out_at)}</td>
-                    <td className="px-4 py-2 text-slate-500">
-                      {entry.checked_in_at ? formatDateTime(entry.checked_in_at) : <span className="text-slate-400">Current</span>}
+                    <td className="px-4 py-2 text-field-500">{formatDateTime(entry.checked_out_at)}</td>
+                    <td className="px-4 py-2 text-field-500">
+                      {entry.checked_in_at ? formatDateTime(entry.checked_in_at) : <span className="text-field-400">Current</span>}
                     </td>
                   </tr>
                 ))}

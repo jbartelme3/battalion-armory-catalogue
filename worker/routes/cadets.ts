@@ -5,11 +5,18 @@ import { serializeCadet, serializeEquipment, serializeHistory } from "../lib/ser
 
 export const cadets = new Hono<{ Bindings: Env }>();
 
+// One row per cadet. A cadet can hold both an Infantry Rifle and an Honor
+// Guard Rifle, so the join picks a single rifle to show on the roster: the
+// Infantry Rifle if they have one, otherwise the Honor Guard Rifle.
 const SELECT_CADETS_WITH_RIFLE = `
   SELECT c.*, e.tag AS rifle_tag, e.type AS rifle_type, e.manual_condition AS rifle_condition
   FROM cadets c
-  LEFT JOIN equipment_items e
-    ON e.owner_cadet_id = c.id AND e.type IN ('infantry_rifle', 'honor_guard_rifle')
+  LEFT JOIN equipment_items e ON e.id = (
+    SELECT r.id FROM equipment_items r
+    WHERE r.owner_cadet_id = c.id AND r.type IN ('infantry_rifle', 'honor_guard_rifle')
+    ORDER BY CASE r.type WHEN 'infantry_rifle' THEN 0 ELSE 1 END, r.id
+    LIMIT 1
+  )
 `;
 
 type CadetRowWithRifle = CadetRow & {

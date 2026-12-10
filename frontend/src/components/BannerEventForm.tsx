@@ -77,14 +77,14 @@ export default function BannerEventForm({ week, categories, initial, defaultCate
   }
 
   const inputClass =
-    "w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500";
+    "w-full rounded-md border border-field-300 px-3 py-2 text-sm";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border border-slate-300 bg-white p-4 shadow-sm">
-      <h3 className="text-sm font-bold text-slate-900">{initial ? "Edit scores" : "Record scores"}</h3>
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border border-field-300 bg-white p-4 shadow-sm">
+      <h3 className="text-sm font-bold text-field-900">{initial ? "Edit scores" : "Record scores"}</h3>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block text-sm font-medium text-slate-700">
+        <label className="block text-sm font-medium text-field-700">
           Category
           <select value={category} onChange={(e) => setCategory(e.target.value)} className={`mt-1 ${inputClass}`}>
             <option value="">Choose…</option>
@@ -95,7 +95,7 @@ export default function BannerEventForm({ week, categories, initial, defaultCate
             ))}
           </select>
         </label>
-        <label className="block text-sm font-medium text-slate-700">
+        <label className="block text-sm font-medium text-field-700">
           Day
           <select value={date} onChange={(e) => setDate(e.target.value)} className={`mt-1 ${inputClass}`}>
             {dates.map((d) => (
@@ -107,13 +107,13 @@ export default function BannerEventForm({ week, categories, initial, defaultCate
         </label>
       </div>
 
-      {cat?.hint && <p className="text-xs text-slate-500">{cat.hint}</p>}
+      {cat?.hint && <p className="text-xs text-field-500">{cat.hint}</p>}
 
       <div>
-        <div className="text-sm font-medium text-slate-700">Gigs</div>
+        <div className="text-sm font-medium text-field-700">Gigs</div>
         <div className="mt-1 grid grid-cols-3 gap-2">
           {BANNER_COMPANIES.map((c) => (
-            <label key={c} className="block text-xs font-semibold text-slate-500">
+            <label key={c} className="block text-xs font-semibold text-field-500">
               C{c}
               <input
                 type="number"
@@ -131,8 +131,8 @@ export default function BannerEventForm({ week, categories, initial, defaultCate
 
       {cat?.perCadet && (
         <div>
-          <div className="text-sm font-medium text-slate-700">Cadets inspected</div>
-          <p className="text-xs text-slate-500">
+          <div className="text-sm font-medium text-field-700">Cadets inspected</div>
+          <p className="text-xs text-field-500">
             Scored per cadet. Leave blank to use the company's full strength; fill in if only part was inspected (e.g. one squad).
           </p>
           <div className="mt-1 grid grid-cols-3 gap-2">
@@ -161,8 +161,8 @@ export default function BannerEventForm({ week, categories, initial, defaultCate
         gigs={{ A: gigs.A, B: gigs.B, C: gigs.C }}
       />
 
-      <label className="block text-sm font-medium text-slate-700">
-        Note <span className="font-normal text-slate-400">(optional)</span>
+      <label className="block text-sm font-medium text-field-700">
+        Note <span className="font-normal text-field-400">(optional)</span>
         <input
           value={note}
           onChange={(e) => setNote(e.target.value)}
@@ -177,11 +177,11 @@ export default function BannerEventForm({ week, categories, initial, defaultCate
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-50"
+          className="rounded-md bg-inf-700 px-4 py-2 text-sm font-semibold text-white hover:bg-inf-800 disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save"}
         </button>
-        <button type="button" onClick={onCancel} className="rounded-md px-4 py-2 text-sm text-slate-600 hover:bg-slate-100">
+        <button type="button" onClick={onCancel} className="rounded-md px-4 py-2 text-sm text-field-600 hover:bg-field-100">
           Cancel
         </button>
       </div>

@@ -12,14 +12,14 @@ const PLACE_RAMP = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf"];
 function placeColor(avg: number): { bg: string; fg: string } {
   const i = Math.round(((avg - 1) / 2) * (PLACE_RAMP.length - 1));
   const step = Math.max(0, Math.min(PLACE_RAMP.length - 1, i));
-  return { bg: PLACE_RAMP[step], fg: step >= 3 ? "#ffffff" : "#0f172a" };
+  return { bg: PLACE_RAMP[step], fg: step >= 3 ? "#ffffff" : "#181D25" };
 }
 
 function Card({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-4">
-      <h3 className="text-sm font-bold text-slate-900">{title}</h3>
-      {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
+    <section className="rounded-lg border border-field-200 bg-white p-4">
+      <h3 className="text-sm font-bold text-field-900">{title}</h3>
+      {subtitle && <p className="mt-0.5 text-xs text-field-500">{subtitle}</p>}
       <div className="mt-3">{children}</div>
     </section>
   );
@@ -68,8 +68,8 @@ export default function BannerTrendsTab() {
   }, []);
 
   if (error) return <p className="text-sm text-red-600">{error}</p>;
-  if (!weeks) return <p className="text-sm text-slate-400">Loading…</p>;
-  if (weeks.length === 0) return <p className="text-sm text-slate-500">No banner weeks recorded yet.</p>;
+  if (!weeks) return <p className="text-sm text-field-400">Loading…</p>;
+  if (weeks.length === 0) return <p className="text-sm text-field-500">No banner weeks recorded yet.</p>;
 
   const seasons = [...new Set(weeks.map(seasonOf))];
   const finals = weeks.filter((w) => seasonOf(w) === season && w.status === "final");
@@ -118,12 +118,12 @@ export default function BannerTrendsTab() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold text-slate-900">Trends</h2>
+        <h2 className="text-lg font-bold text-field-900">Trends</h2>
         {seasons.length > 1 && (
           <select
             value={season ?? ""}
             onChange={(e) => setSeason(e.target.value)}
-            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm"
+            className="rounded-md border border-field-300 bg-white px-2 py-1 text-sm"
           >
             {seasons.map((s) => (
               <option key={s} value={s}>
@@ -154,7 +154,7 @@ export default function BannerTrendsTab() {
         <select
           value={trendCategory}
           onChange={(e) => setTrendCategory(e.target.value)}
-          className="mb-3 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm"
+          className="mb-3 w-full rounded-md border border-field-300 bg-white px-2 py-1.5 text-sm"
         >
           {categories.map((c) => (
             <option key={c.key} value={c.key}>
@@ -185,7 +185,7 @@ export default function BannerTrendsTab() {
       >
         <table className="w-full text-sm" style={{ fontVariantNumeric: "tabular-nums" }}>
           <thead>
-            <tr className="text-xs text-slate-500">
+            <tr className="text-xs text-field-500">
               <th className="pb-1 text-left font-semibold">Category</th>
               {BANNER_COMPANIES.map((c) => (
                 <th key={c} className="w-14 pb-1 text-center font-semibold">
@@ -200,15 +200,15 @@ export default function BannerTrendsTab() {
                 .map((w) => w.result.categories.find((x) => x.key === cat.key))
                 .filter((x): x is NonNullable<typeof x> => !!x && x.eventCount > 0);
               return (
-                <tr key={cat.key} className="border-t border-slate-100">
-                  <td className="py-1 pr-2 text-slate-800">
+                <tr key={cat.key} className="border-t border-field-100">
+                  <td className="py-1 pr-2 text-field-800">
                     {cat.label}
-                    <span className="ml-1 text-xs text-slate-400">{scored.length ? `· ${scored.length} wk` : "· none"}</span>
+                    <span className="ml-1 text-xs text-field-400">{scored.length ? `· ${scored.length} wk` : "· none"}</span>
                   </td>
                   {BANNER_COMPANIES.map((c) => {
                     if (!scored.length) {
                       return (
-                        <td key={c} className="py-1 text-center text-slate-300">
+                        <td key={c} className="py-1 text-center text-field-300">
                           –
                         </td>
                       );
@@ -239,7 +239,7 @@ export default function BannerTrendsTab() {
         }
       >
         <div className="mb-3 flex flex-wrap gap-2">
-          <div className="flex overflow-hidden rounded-md border border-slate-300 text-xs">
+          <div className="flex overflow-hidden rounded-md border border-field-300 text-xs">
             {(["all", ...BANNER_COMPANIES] as const).map((c) => (
               <button
                 key={c}
@@ -247,7 +247,7 @@ export default function BannerTrendsTab() {
                   setGigCompany(c);
                   setSelectedCadet(null);
                 }}
-                className={`px-3 py-1.5 font-semibold ${gigCompany === c ? "bg-slate-900 text-white" : "bg-white text-slate-600"}`}
+                className={`px-3 py-1.5 font-semibold ${gigCompany === c ? "bg-inf-700 text-white" : "bg-white text-field-600"}`}
               >
                 {c === "all" ? "All" : `C${c}`}
               </button>
@@ -259,7 +259,7 @@ export default function BannerTrendsTab() {
               setGigCategory(e.target.value);
               setSelectedCadet(null);
             }}
-            className="min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs"
+            className="min-w-0 flex-1 rounded-md border border-field-300 bg-white px-2 py-1.5 text-xs"
           >
             <option value="all">All categories</option>
             {categories.map((c) => (
@@ -270,7 +270,7 @@ export default function BannerTrendsTab() {
           </select>
         </div>
 
-        <div className="mb-2 flex gap-4 text-xs text-slate-600">
+        <div className="mb-2 flex gap-4 text-xs text-field-600">
           {BANNER_COMPANIES.map((c) => (
             <span key={c} className="inline-flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: COMPANY_COLORS[c] }} />
@@ -280,7 +280,7 @@ export default function BannerTrendsTab() {
         </div>
 
         {seasonGigs.length === 0 ? (
-          <p className="py-4 text-center text-sm text-slate-400">
+          <p className="py-4 text-center text-sm text-field-400">
             No cadets named yet. Add names under “Who was gigged?” when recording scores.
           </p>
         ) : showAllCadets ? (
@@ -290,11 +290,11 @@ export default function BannerTrendsTab() {
               value={rankQuery}
               onChange={(e) => setRankQuery(e.target.value)}
               placeholder="Find a cadet"
-              className="mb-2 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm"
+              className="mb-2 w-full rounded-md border border-field-300 bg-white px-2 py-1.5 text-sm"
             />
-            <div className="max-h-96 overflow-y-auto rounded-md border border-slate-200">
+            <div className="max-h-96 overflow-y-auto rounded-md border border-field-200">
               <table className="w-full text-sm" style={{ fontVariantNumeric: "tabular-nums" }}>
-                <thead className="sticky top-0 bg-slate-50 text-xs text-slate-500">
+                <thead className="sticky top-0 bg-field-50 text-xs text-field-500">
                   <tr>
                     <th className="w-10 px-2 py-1.5 text-right font-semibold">#</th>
                     <th className="px-2 py-1.5 text-left font-semibold">Cadet</th>
@@ -306,9 +306,9 @@ export default function BannerTrendsTab() {
                   {visibleStandings.map(({ key, entry, rank }) => {
                     const isSelected = selectedCadet === key;
                     return (
-                      <tr key={key} className={`border-t border-slate-100 ${isSelected ? "bg-slate-100" : ""}`}>
-                        <td className="px-2 py-1 text-right text-slate-500">{rank}</td>
-                        <td className="px-2 py-1 text-slate-800">
+                      <tr key={key} className={`border-t border-field-100 ${isSelected ? "bg-field-100" : ""}`}>
+                        <td className="px-2 py-1 text-right text-field-500">{rank}</td>
+                        <td className="px-2 py-1 text-field-800">
                           {entry.total > 0 ? (
                             <button
                               onClick={() => setSelectedCadet(isSelected ? null : key)}
@@ -321,13 +321,13 @@ export default function BannerTrendsTab() {
                             entry.name
                           )}
                         </td>
-                        <td className="px-2 py-1 text-xs text-slate-600">
+                        <td className="px-2 py-1 text-xs text-field-600">
                           <span className="inline-flex items-center gap-1.5">
                             <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: COMPANY_COLORS[entry.company] }} />
                             C{entry.company}
                           </span>
                         </td>
-                        <td className={`px-2 py-1 text-right font-semibold ${entry.total > 0 ? "text-slate-900" : "text-slate-300"}`}>
+                        <td className={`px-2 py-1 text-right font-semibold ${entry.total > 0 ? "text-field-900" : "text-field-300"}`}>
                           {entry.total}
                         </td>
                       </tr>
@@ -335,7 +335,7 @@ export default function BannerTrendsTab() {
                   })}
                 </tbody>
               </table>
-              {visibleStandings.length === 0 && <p className="py-4 text-center text-sm text-slate-400">No cadets match.</p>}
+              {visibleStandings.length === 0 && <p className="py-4 text-center text-sm text-field-400">No cadets match.</p>}
             </div>
           </>
         ) : (
@@ -352,7 +352,7 @@ export default function BannerTrendsTab() {
           />
         )}
         {(canExpand || ranked.length > 10) && (
-          <div className="mt-1 flex items-center justify-between gap-2 text-xs text-slate-400">
+          <div className="mt-1 flex items-center justify-between gap-2 text-xs text-field-400">
             <span>
               {showAllCadets
                 ? `${standings.length} cadets ranked`
@@ -364,7 +364,7 @@ export default function BannerTrendsTab() {
               <button
                 onClick={() => setShowAllCadets(!showAllCadets)}
                 aria-expanded={showAllCadets}
-                className="font-semibold text-slate-700 hover:text-slate-900"
+                className="font-semibold text-field-700 hover:text-field-900"
               >
                 {showAllCadets ? "Show top 10" : "Show full battalion rankings"}
               </button>
@@ -373,20 +373,20 @@ export default function BannerTrendsTab() {
         )}
 
         {selected && (
-          <div className="mt-3 rounded-md border border-slate-200 bg-slate-50 p-3">
-            <div className="text-sm font-bold text-slate-900">
-              {selected.name} <span className="font-normal text-slate-500">· Company {selected.company}</span>
+          <div className="mt-3 rounded-md border border-field-200 bg-field-50 p-3">
+            <div className="text-sm font-bold text-field-900">
+              {selected.name} <span className="font-normal text-field-500">· Company {selected.company}</span>
             </div>
-            <ul className="mt-1 divide-y divide-slate-200 text-sm">
+            <ul className="mt-1 divide-y divide-field-200 text-sm">
               {[...selected.records].reverse().map((g) => (
                 <li key={g.id} className="py-1.5">
-                  <div className="flex justify-between gap-2 text-slate-800">
+                  <div className="flex justify-between gap-2 text-field-800">
                     <span>
                       {formatDay(g.event_date)} · {catLabel(g.category)}
                     </span>
                     <span className="font-semibold">{g.count}</span>
                   </div>
-                  {g.reason && <div className="text-xs text-slate-500">{g.reason}</div>}
+                  {g.reason && <div className="text-xs text-field-500">{g.reason}</div>}
                 </li>
               ))}
             </ul>

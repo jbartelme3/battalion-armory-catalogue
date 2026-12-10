@@ -49,12 +49,11 @@ export default function Login({ onSuccess }: { onSuccess: () => void }) {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-900 px-4">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm rounded-lg bg-white p-8 shadow-xl">
-        <h1 className="text-lg font-bold text-slate-900">Infantry Battalion Catalogue</h1>
-        <p className="mt-1 text-sm text-slate-500">Authorized personnel only. Enter the site password to continue.</p>
+    <LoginFrame>
+      <form onSubmit={handleSubmit} className="rounded-lg border border-inf-900 bg-field-50 p-6 shadow-2xl sm:p-8">
+        <p className="text-sm text-field-600">Authorized personnel only. Enter the site password to continue.</p>
 
-        <label className="mt-6 block text-sm font-medium text-slate-700" htmlFor="password">
+        <label className="mt-5 block text-sm font-semibold text-field-700" htmlFor="password">
           Password
         </label>
         <input
@@ -63,12 +62,12 @@ export default function Login({ onSuccess }: { onSuccess: () => void }) {
           autoFocus
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500"
+          className="mt-1 w-full rounded-md border border-field-300 px-3 py-2.5 text-base"
         />
 
-        {notice && <p className="mt-2 text-sm text-green-700">{notice}</p>}
+        {notice && <p className="mt-2 text-sm font-medium text-green-700">{notice}</p>}
         {error && (
-          <p className="mt-2 text-sm text-red-600">
+          <p className="mt-2 text-sm font-medium text-red-700">
             {error}
             {remainingAttempts !== null && (
               <span className="block text-xs text-red-500">
@@ -81,12 +80,12 @@ export default function Login({ onSuccess }: { onSuccess: () => void }) {
         <button
           type="submit"
           disabled={submitting || !password}
-          className="mt-4 w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+          className="mt-4 w-full rounded-md bg-inf-700 px-4 py-2.5 text-base font-semibold text-white hover:bg-inf-800 disabled:opacity-50"
         >
           {submitting ? "Checking…" : "Enter"}
         </button>
       </form>
-    </div>
+    </LoginFrame>
   );
 }
 
@@ -127,15 +126,15 @@ function LockedOut({ onVerified }: { onVerified: () => void }) {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-900 px-4">
-      <form onSubmit={handleVerify} className="w-full max-w-sm rounded-lg bg-white p-8 shadow-xl">
-        <h1 className="text-lg font-bold text-slate-900">Too many failed attempts</h1>
-        <p className="mt-1 text-sm text-slate-500">
+    <LoginFrame>
+      <form onSubmit={handleVerify} className="rounded-lg border border-inf-900 bg-field-50 p-6 shadow-2xl sm:p-8">
+        <h2 className="text-lg font-bold text-field-900">Too many failed attempts</h2>
+        <p className="mt-1 text-sm text-field-600">
           This address has been locked out after 5 incorrect passwords. A verification code has been emailed to the admin.
           Enter it below to keep trying.
         </p>
 
-        <label className="mt-6 block text-sm font-medium text-slate-700" htmlFor="code">
+        <label className="mt-5 block text-sm font-semibold text-field-700" htmlFor="code">
           Verification code
         </label>
         <input
@@ -146,16 +145,16 @@ function LockedOut({ onVerified }: { onVerified: () => void }) {
           value={code}
           onChange={(e) => setCode(e.target.value)}
           placeholder="123456"
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm tracking-widest focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500"
+          className="tabular mt-1 w-full rounded-md border border-field-300 px-3 py-2.5 text-base tracking-widest"
         />
 
-        {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
-        {resendNotice && <p className="mt-2 text-sm text-green-700">{resendNotice}</p>}
+        {error && <p className="mt-2 text-sm font-medium text-red-700">{error}</p>}
+        {resendNotice && <p className="mt-2 text-sm font-medium text-green-700">{resendNotice}</p>}
 
         <button
           type="submit"
           disabled={submitting || !code}
-          className="mt-4 w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+          className="mt-4 w-full rounded-md bg-inf-700 px-4 py-2.5 text-base font-semibold text-white hover:bg-inf-800 disabled:opacity-50"
         >
           {submitting ? "Verifying…" : "Verify"}
         </button>
@@ -164,11 +163,24 @@ function LockedOut({ onVerified }: { onVerified: () => void }) {
           type="button"
           onClick={handleResend}
           disabled={resending}
-          className="mt-3 w-full text-sm font-medium text-slate-500 hover:text-slate-800 disabled:opacity-50"
+          className="mt-3 w-full text-sm font-medium text-field-500 hover:text-field-800 disabled:opacity-50"
         >
           {resending ? "Sending…" : "Resend code"}
         </button>
       </form>
+    </LoginFrame>
+  );
+}
+
+// Infantry blue field with the site name above the form, shared by
+// the password and lockout screens.
+function LoginFrame({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-inf-800 px-4 py-10">
+      <div className="w-full max-w-sm">
+        <h1 className="mb-5 font-stencil text-4xl leading-[1.05] text-field-100">Infantry Battalion Catalogue</h1>
+        {children}
+      </div>
     </div>
   );
 }

@@ -68,23 +68,23 @@ export default function SubstituteModal({
   }
 
   return (
-    <div className="fixed inset-0 z-10 flex items-center justify-center bg-slate-900/40 p-4">
+    <div className="fixed inset-0 z-10 flex items-center justify-center bg-field-950/50 p-4">
       <div className="w-full max-w-md rounded-lg bg-white p-5 shadow-xl">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-slate-900">
+          <h3 className="font-semibold text-field-900">
             Assign {EQUIPMENT_TYPE_LABELS[type]}
             {type === "infantry_rifle" && isPs ? " (PS Rifle)" : ""}
             {type === "bayonet" && isSl ? " (Black SL Bayonet)" : ""}
           </h3>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-700">
+          <button onClick={onClose} className="text-field-400 hover:text-field-700">
             ✕
           </button>
         </div>
 
         <div className="mt-4 max-h-80 space-y-1 overflow-y-auto">
-          {loading && <p className="text-sm text-slate-400">Loading…</p>}
+          {loading && <p className="text-sm text-field-400">Loading…</p>}
           {!loading && visibleItems.length === 0 && (
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-field-400">
               {type === "infantry_rifle" && isPs
                 ? "No PS Rifle in the catalogue yet. Add one from the Equipment tab and mark it as a PS Rifle."
                 : type === "bayonet" && isSl
@@ -100,17 +100,17 @@ export default function SubstituteModal({
                 disabled={isCurrent || busyId !== null}
                 onClick={() => assign(item.id)}
                 className={`flex w-full items-center justify-between rounded-md border px-3 py-2 text-left text-sm ${
-                  isCurrent ? "border-slate-300 bg-slate-100" : "border-slate-200 hover:bg-slate-50"
+                  isCurrent ? "border-field-300 bg-field-100" : "border-field-200 hover:bg-field-50"
                 } disabled:cursor-default`}
               >
                 <span>
-                  <span className="font-medium text-slate-800">{item.tag}</span>
+                  <span className="font-medium text-field-800">{item.tag}</span>
                   {item.owner_name && !isCurrent && (
-                    <span className="ml-2 text-xs text-slate-500">
+                    <span className="ml-2 text-xs text-field-500">
                       currently: {item.owner_name} (Co. {item.owner_company})
                     </span>
                   )}
-                  {isCurrent && <span className="ml-2 text-xs text-slate-500">currently assigned here</span>}
+                  {isCurrent && <span className="ml-2 text-xs text-field-500">currently assigned here</span>}
                 </span>
                 <ConditionBadge condition={item.condition} />
               </button>
@@ -132,7 +132,7 @@ export default function SubstituteModal({
           ) : (
             <span />
           )}
-          <button onClick={onClose} className="text-sm font-medium text-slate-500 hover:text-slate-800">
+          <button onClick={onClose} className="text-sm font-medium text-field-500 hover:text-field-800">
             Close
           </button>
         </div>
