@@ -441,3 +441,201 @@ export function isCadetEligibleForEquipmentType(
       return cadet.is_honor_guard;
   }
 }
+
+// ---- Battalion Banner (Sergeant Major) -------------------------------------
+// Shapes returned by /api/banner. Scoring happens in the worker
+// (worker/lib/bannerScoring.ts); the frontend only displays results.
+
+export type BannerCompany = "A" | "B" | "C";
+export const BANNER_COMPANIES: BannerCompany[] = ["A", "B", "C"];
+
+export type PerCompany<T> = Record<BannerCompany, T>;
+
+export interface BannerCategory {
+  key: string;
+  label: string;
+  perCadet: boolean;
+  hint?: string;
+}
+
+export interface BannerCategoryResult {
+  key: string;
+  label: string;
+  perCadet: boolean;
+  eventCount: number;
+  totals: PerCompany<number>;
+  ranks: PerCompany<number>;
+}
+
+export interface BannerWeekResult {
+  categories: BannerCategoryResult[];
+  scores: PerCompany<number>;
+  places: PerCompany<number>;
+  winners: BannerCompany[];
+  tiebreakNotes: string[];
+}
+
+export interface BannerAnnounced {
+  scores: PerCompany<number>;
+  places: PerCompany<number>;
+  winners: BannerCompany[];
+  source: "app" | "spreadsheet";
+}
+
+export interface BannerWeek {
+  id: number;
+  start_date: string;
+  end_date: string;
+  strengths: PerCompany<number>;
+  status: "open" | "final";
+  finalized_at: string | null;
+  finalized_by: string | null;
+  announced: BannerAnnounced | null;
+  result: BannerWeekResult;
+  discrepancy: string | null;
+}
+
+export interface BannerEvent {
+  id: number;
+  category: string;
+  event_date: string;
+  gigs: PerCompany<number>;
+  inspected: PerCompany<number | null>;
+  named: BannerNamedGig[];
+  note: string | null;
+  entered_by: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BannerAuditEntry {
+  id: number;
+  event_id: number | null;
+  action: string;
+  actor: string;
+  reason: string | null;
+  before: Record<string, unknown> | null;
+  after: Record<string, unknown> | null;
+  created_at: string;
+}
+
+export interface BannerEventInput {
+  category: string;
+  event_date: string;
+  gigs: PerCompany<number | string>;
+  inspected: PerCompany<number | string | null>;
+  note: string;
+  named: BannerNamedGigInput[];
+}
+
+// A cadet named on an event's gigs. Attribution only — the event's company
+// counts are what's scored; named gigs can't exceed them.
+export interface BannerNamedGig {
+  id: number;
+  cadet_id: number | null;
+  cadet_name: string;
+  company: BannerCompany;
+  count: number;
+  reason: string | null;
+}
+
+export interface BannerNamedGigInput {
+  cadet_id: number | null;
+  cadet_name: string;
+  company: BannerCompany;
+  count: number | string;
+  reason: string;
+}
+
+// A named gig with its event's context, from /api/banner/gigs.
+export interface BannerGigRecord extends BannerNamedGig {
+  category: string;
+  event_date: string;
+  week_id: number;
+  week_start: string;
+  week_end: string;
+}
+
+export interface BannerWeekInput {
+  start_date: string;
+  end_date: string;
+  strengths: PerCompany<number>;
+}
+
+// ---- Staff sections (Adjutant, Operations Officer, Supply) -------------------
+// Record types are defined in worker/lib/staffKinds.ts and fetched from
+// /api/staff/kinds, so forms and lists render from one definition.
+
+export type StaffFieldType = "text" | "textarea" | "date" | "datetime" | "number" | "select" | "company";
+
+export interface StaffField {
+  key: string;
+  label: string;
+  type: StaffFieldType;
+  required?: boolean;
+  options?: string[];
+  placeholder?: string;
+  hint?: string;
+}
+
+export interface StaffKind {
+  key: string;
+  section: "commander" | "adjutant" | "operations" | "supply" | "sergeant-major";
+  label: string;
+  description: string;
+  fields: StaffField[];
+  titleField: string;
+  dateField?: string;
+  companyField?: string;
+  statusField?: string;
+  openStatuses?: string[];
+}
+
+export type StaffData = Record<string, string | number | null>;
+
+export interface StaffRecord {
+  id: number;
+  kind: string;
+  data: StaffData;
+  created_by: string;
+  updated_by: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface StaffAuditEntry {
+  id: number;
+  action: string;
+  actor: string;
+  before: StaffData | null;
+  after: StaffData | null;
+  created_at: string;
+}
+
+// ---- New Cadet System (Adjutant) ----------------------------------------------
+
+export const NCS_PHASES: Record<number, string> = {
+  1: "I · Orientation",
+  2: "II · Basic Formation",
+  3: "III · Advanced Formation",
+  4: "IV · Boards",
+  5: "V · Recognition",
+};
+
+export interface NcsProgress {
+  tracked: boolean;
+  phase: number;
+  black_striper: boolean;
+  specialty_test_date: string | null;
+  boards_book_date: string | null;
+  boards_invited_date: string | null;
+  boards_passed_date: string | null;
+  notes: string | null;
+  updated_by: string | null;
+  updated_at: string | null;
+}
+
+export interface NcsEntry {
+  cadet: { id: number; first_name: string; last_name: string; company: "A" | "B" | "C"; rank: string | null; position: string };
+  progress: NcsProgress;
+}

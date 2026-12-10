@@ -1,4 +1,22 @@
-import type { Cadet, CadetProfile, EquipmentItem, EquipmentType, HistoryEntry } from "../types";
+import type {
+  BannerAuditEntry,
+  BannerCategory,
+  BannerEvent,
+  BannerEventInput,
+  BannerGigRecord,
+  BannerWeek,
+  BannerWeekInput,
+  Cadet,
+  CadetProfile,
+  EquipmentItem,
+  EquipmentType,
+  HistoryEntry,
+  NcsEntry,
+  StaffAuditEntry,
+  StaffData,
+  StaffKind,
+  StaffRecord,
+} from "../types";
 
 class ApiError extends Error {
   status: number;
@@ -97,4 +115,48 @@ export const riflePickupApi = {
     }),
   activity: (limit = 50) => request<HistoryEntry[]>(`/api/rifle-pickup/activity?limit=${limit}`),
   deleteActivity: (id: number) => request<void>(`/api/rifle-pickup/activity/${id}`, { method: "DELETE" }),
+};
+
+// Every banner write carries the name of whoever is entering it; the worker
+// records it in the week's change history.
+export const bannerApi = {
+  weeks: () => request<{ categories: BannerCategory[]; weeks: BannerWeek[] }>("/api/banner/weeks"),
+  week: (id: number) =>
+    request<{ categories: BannerCategory[]; week: BannerWeek; events: BannerEvent[]; audit: BannerAuditEntry[] }>(
+      `/api/banner/weeks/${id}`,
+    ),
+  createWeek: (data: BannerWeekInput, actor: string) =>
+    request<BannerWeek>("/api/banner/weeks", { method: "POST", body: JSON.stringify({ ...data, actor }) }),
+  updateWeek: (id: number, data: BannerWeekInput, actor: string) =>
+    request<BannerWeek>(`/api/banner/weeks/${id}`, { method: "PATCH", body: JSON.stringify({ ...data, actor }) }),
+  addEvent: (weekId: number, data: BannerEventInput, actor: string) =>
+    request<BannerEvent>(`/api/banner/weeks/${weekId}/events`, { method: "POST", body: JSON.stringify({ ...data, actor }) }),
+  updateEvent: (id: number, data: BannerEventInput, actor: string) =>
+    request<BannerEvent>(`/api/banner/events/${id}`, { method: "PATCH", body: JSON.stringify({ ...data, actor }) }),
+  deleteEvent: (id: number, actor: string) =>
+    request<void>(`/api/banner/events/${id}`, { method: "DELETE", body: JSON.stringify({ actor }) }),
+  finalize: (id: number, actor: string) =>
+    request<BannerWeek>(`/api/banner/weeks/${id}/finalize`, { method: "POST", body: JSON.stringify({ actor }) }),
+  gigs: () => request<BannerGigRecord[]>("/api/banner/gigs"),
+  reopen: (id: number, actor: string, reason: string) =>
+    request<BannerWeek>(`/api/banner/weeks/${id}/reopen`, { method: "POST", body: JSON.stringify({ actor, reason }) }),
+};
+
+export const staffApi = {
+  kinds: () => request<StaffKind[]>("/api/staff/kinds"),
+  list: (kind: string) => request<StaffRecord[]>(`/api/staff/list/${kind}`),
+  lists: (kinds: string[]) => request<Record<string, StaffRecord[]>>(`/api/staff/lists?kinds=${kinds.join(",")}`),
+  create: (kind: string, data: StaffData, actor: string) =>
+    request<StaffRecord>(`/api/staff/list/${kind}`, { method: "POST", body: JSON.stringify({ data, actor }) }),
+  update: (id: number, data: StaffData, actor: string) =>
+    request<StaffRecord>(`/api/staff/records/${id}`, { method: "PATCH", body: JSON.stringify({ data, actor }) }),
+  remove: (id: number, actor: string) =>
+    request<void>(`/api/staff/records/${id}`, { method: "DELETE", body: JSON.stringify({ actor }) }),
+  history: (id: number) => request<StaffAuditEntry[]>(`/api/staff/records/${id}/history`),
+};
+
+export const ncsApi = {
+  list: () => request<NcsEntry[]>("/api/ncs"),
+  update: (cadetId: number, data: Omit<NcsEntry["progress"], "tracked" | "updated_by" | "updated_at">, actor: string) =>
+    request<NcsEntry>(`/api/ncs/${cadetId}`, { method: "PUT", body: JSON.stringify({ ...data, actor }) }),
 };
