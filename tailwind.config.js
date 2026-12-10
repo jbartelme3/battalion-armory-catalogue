@@ -26,6 +26,10 @@ export default {
         // Infantry blue: header band and primary actions. 400 is the light blue
         // of the infantry cord.
         inf: {
+          50: "#EEF4FB",
+          100: "#DCE8F6",
+          200: "#B9D1EE",
+          300: "#93B8E4",
           400: "#6FA4DC",
           500: "#2F6DB5",
           600: "#1F5A9E",

@@ -7,7 +7,7 @@ import { todayIso } from "../bannerUtils";
 import { TONE_CLASSES, emptyData, formatValue, isActive, loadKinds, quickAction, recordBadges } from "./staffUtils";
 
 const inputClass =
-  "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500";
+  "mt-1 w-full rounded-md border border-field-300 px-3 py-2 text-sm";
 
 // A list of one staff record type (orders, work orders, training...): filter,
 // add, edit, delete, and view each record's change history. Everything is
@@ -39,7 +39,7 @@ export default function StaffRecordsBoard({ kindKey }: { kindKey: string }) {
   }, [kindKey]);
 
   if (error && !records) return <p className="text-sm text-red-600">{error}</p>;
-  if (!kind || !records) return <p className="text-sm text-slate-400">Loading…</p>;
+  if (!kind || !records) return <p className="text-sm text-field-400">Loading…</p>;
 
   // Morale reports and police areas are running logs; the rest have a
   // natural "done" state worth hiding by default.
@@ -62,14 +62,14 @@ export default function StaffRecordsBoard({ kindKey }: { kindKey: string }) {
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-slate-900">{kind.label}</h2>
-          <p className="mt-0.5 text-xs text-slate-500">{kind.description}</p>
+          <h2 className="text-lg font-bold text-field-900">{kind.label}</h2>
+          <p className="mt-0.5 text-xs text-field-500">{kind.description}</p>
         </div>
         {editing === null && (
           <button
             onClick={() => setEditing("new")}
             disabled={!canWrite}
-            className="shrink-0 rounded-md bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-50 print:hidden"
+            className="shrink-0 rounded-md bg-inf-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-inf-800 disabled:opacity-50 print:hidden"
           >
             + Add
           </button>
@@ -102,16 +102,16 @@ export default function StaffRecordsBoard({ kindKey }: { kindKey: string }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search…"
             aria-label={`Search ${kind.label}`}
-            className="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500 sm:w-48"
+            className="w-full rounded-md border border-field-300 px-3 py-1.5 text-sm sm:w-48"
           />
         )}
         {kind.companyField && (
-          <div className="flex overflow-hidden rounded-md border border-slate-300 text-xs">
+          <div className="flex overflow-hidden rounded-md border border-field-300 text-xs">
             {(["all", "A", "B", "C"] as const).map((c) => (
               <button
                 key={c}
                 onClick={() => setCompany(c)}
-                className={`px-3 py-1.5 font-semibold ${company === c ? "bg-slate-900 text-white" : "bg-white text-slate-600"}`}
+                className={`px-3 py-1.5 font-semibold ${company === c ? "bg-inf-700 text-white" : "bg-white text-field-600"}`}
               >
                 {c === "all" ? "All" : `C${c}`}
               </button>
@@ -119,12 +119,12 @@ export default function StaffRecordsBoard({ kindKey }: { kindKey: string }) {
           </div>
         )}
         {hasActiveFilter && (
-          <label className="flex items-center gap-1.5 text-xs text-slate-600">
+          <label className="flex items-center gap-1.5 text-xs text-field-600">
             <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} />
             Show {kind.key === "orders" ? "expired" : "closed"} too
           </label>
         )}
-        <span className="ml-auto text-xs text-slate-400">
+        <span className="ml-auto text-xs text-field-400">
           {visible.length} of {records.length}
         </span>
         {visible.length > 0 && (
@@ -136,7 +136,7 @@ export default function StaffRecordsBoard({ kindKey }: { kindKey: string }) {
                 visible.map((r) => [...kind.fields.map((f) => r.data[f.key]), r.created_by, r.updated_by]),
               )
             }
-            className="text-xs text-slate-500 underline hover:text-slate-800"
+            className="text-xs text-field-500 underline hover:text-field-800"
           >
             Export CSV
           </button>
@@ -144,7 +144,7 @@ export default function StaffRecordsBoard({ kindKey }: { kindKey: string }) {
       </div>
 
       {visible.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-slate-300 bg-white px-5 py-8 text-center text-sm text-slate-500">
+        <p className="rounded-lg border border-dashed border-field-300 bg-white px-5 py-8 text-center text-sm text-field-500">
           {records.length === 0 ? "Nothing recorded yet." : "Nothing matches these filters."}
         </p>
       ) : (
@@ -219,17 +219,17 @@ function RecordCard({
         : String(data[kind.titleField] ?? "");
 
   return (
-    <li className="rounded-lg border border-slate-200 bg-white">
+    <li className="rounded-lg border border-field-200 bg-white">
       <button onClick={onToggle} className="w-full px-4 py-3 text-left">
         <div className="flex items-start justify-between gap-2">
-          <span className="text-sm font-semibold text-slate-900">{title}</span>
-          <span className="shrink-0 text-xs text-slate-500">
+          <span className="text-sm font-semibold text-field-900">{title}</span>
+          <span className="shrink-0 text-xs text-field-500">
             {company ? `C${company}` : kind.companyField === "audience" ? "Battalion" : ""}
           </span>
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-1.5">
           {dateField && data[dateField.key] && (
-            <span className="text-xs text-slate-500">{formatValue(dateField.type, data[dateField.key])}</span>
+            <span className="text-xs text-field-500">{formatValue(dateField.type, data[dateField.key])}</span>
           )}
           {badges.map((b) => (
             <span key={b.label} className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${TONE_CLASSES[b.tone]}`}>
@@ -239,18 +239,18 @@ function RecordCard({
         </div>
       </button>
       {open && (
-        <div className="border-t border-slate-100 px-4 py-3">
+        <div className="border-t border-field-100 px-4 py-3">
           <dl className="grid grid-cols-[7.5rem_1fr] gap-x-3 gap-y-1 text-sm">
             {kind.fields
               .filter((f) => data[f.key] !== null && data[f.key] !== "")
               .map((f) => (
                 <div key={f.key} className="contents">
-                  <dt className="text-slate-500">{f.label}</dt>
-                  <dd className="whitespace-pre-wrap text-slate-800">{formatValue(f.type, data[f.key])}</dd>
+                  <dt className="text-field-500">{f.label}</dt>
+                  <dd className="whitespace-pre-wrap text-field-800">{formatValue(f.type, data[f.key])}</dd>
                 </div>
               ))}
           </dl>
-          <p className="mt-2 text-[11px] text-slate-400">
+          <p className="mt-2 text-[11px] text-field-400">
             Added by {record.created_by}
             {record.updated_by !== record.created_by || record.updated_at !== record.created_at ? ` · last changed by ${record.updated_by}` : ""}
           </p>
@@ -258,14 +258,14 @@ function RecordCard({
             {canEdit && quick && (
               <button
                 onClick={() => onQuickUpdate(quick.data)}
-                className="rounded-md bg-slate-900 px-3 py-1.5 font-semibold text-white hover:bg-slate-700"
+                className="rounded-md bg-inf-700 px-3 py-1.5 font-semibold text-white hover:bg-inf-800"
               >
                 {quick.label}
               </button>
             )}
             {canEdit && (
               <>
-                <button onClick={onEdit} className="font-semibold text-slate-700 underline">
+                <button onClick={onEdit} className="font-semibold text-field-700 underline">
                   Edit
                 </button>
                 <button onClick={onDelete} className="text-red-600 underline">
@@ -301,15 +301,15 @@ function RecordHistory({ kind, recordId }: { kind: StaffKind; recordId: number }
 
   return (
     <div className="mt-2">
-      <button onClick={toggle} className="text-xs text-slate-500 underline">
+      <button onClick={toggle} className="text-xs text-field-500 underline">
         {open ? "Hide history" : "History"}
       </button>
       {open && entries && (
         <ul className="mt-1 space-y-1">
           {entries.map((e) => (
-            <li key={e.id} className="text-xs text-slate-600">
-              <span className="text-slate-800">{changes(e)}</span>
-              <span className="text-slate-400">
+            <li key={e.id} className="text-xs text-field-600">
+              <span className="text-field-800">{changes(e)}</span>
+              <span className="text-field-400">
                 {" "}
                 · {e.actor} · {new Date(`${e.created_at.replace(" ", "T")}Z`).toLocaleString(undefined, { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })}
               </span>
@@ -394,18 +394,18 @@ function RecordForm({
           setSaving(false);
         }
       }}
-      className="space-y-3 rounded-lg border border-slate-300 bg-white p-4 shadow-sm"
+      className="space-y-3 rounded-lg border border-field-300 bg-white p-4 shadow-sm"
     >
-      <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+      <h3 className="text-sm font-bold text-field-900">{title}</h3>
       <div className="grid gap-3 sm:grid-cols-2">
         {kind.fields.map((f) => (
           <div key={f.key} className={f.type === "textarea" ? "sm:col-span-2" : ""}>
-            <label htmlFor={`f-${f.key}`} className="block text-sm font-medium text-slate-700">
+            <label htmlFor={`f-${f.key}`} className="block text-sm font-medium text-field-700">
               {f.label}
-              {!f.required && <span className="font-normal text-slate-400"> (optional)</span>}
+              {!f.required && <span className="font-normal text-field-400"> (optional)</span>}
             </label>
             <FieldInput field={f} value={values[f.key]} onChange={(v) => setValues((prev) => ({ ...prev, [f.key]: v }))} />
-            {f.hint && <p className="mt-0.5 text-xs text-slate-500">{f.hint}</p>}
+            {f.hint && <p className="mt-0.5 text-xs text-field-500">{f.hint}</p>}
           </div>
         ))}
       </div>
@@ -414,11 +414,11 @@ function RecordForm({
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-50"
+          className="rounded-md bg-inf-700 px-4 py-2 text-sm font-semibold text-white hover:bg-inf-800 disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save"}
         </button>
-        <button type="button" onClick={onCancel} className="rounded-md px-4 py-2 text-sm text-slate-600 hover:bg-slate-100">
+        <button type="button" onClick={onCancel} className="rounded-md px-4 py-2 text-sm text-field-600 hover:bg-field-100">
           Cancel
         </button>
       </div>

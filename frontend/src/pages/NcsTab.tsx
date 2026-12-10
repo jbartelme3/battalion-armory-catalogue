@@ -33,7 +33,7 @@ export default function NcsTab() {
   }, []);
 
   if (error && !entries) return <p className="text-sm text-red-600">{error}</p>;
-  if (!entries) return <p className="text-sm text-slate-400">Loading…</p>;
+  if (!entries) return <p className="text-sm text-field-400">Loading…</p>;
 
   const visible = entries.filter(
     (e) => (company === "all" || e.cadet.company === company) && (phase === "all" || e.progress.phase === phase),
@@ -42,8 +42,8 @@ export default function NcsTab() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-bold text-slate-900">New Cadet System</h2>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <h2 className="text-lg font-bold text-field-900">New Cadet System</h2>
+        <p className="mt-0.5 text-xs text-field-500">
           Every new cadet on the Armorer roster, by phase (CMA 3-2.2). Goal: all new cadets invited to boards by Spring Break.
         </p>
       </div>
@@ -51,7 +51,7 @@ export default function NcsTab() {
       <ActorBar actor={actor} onChange={setActor} />
 
       {entries.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-slate-300 bg-white px-5 py-8 text-center text-sm text-slate-500">
+        <p className="rounded-lg border border-dashed border-field-300 bg-white px-5 py-8 text-center text-sm text-field-500">
           No new cadets on the roster. Cadets with the rank or position “New Cadet” in Armorer → Cadets appear here.
         </p>
       ) : (
@@ -59,12 +59,12 @@ export default function NcsTab() {
           <Summary entries={entries} />
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex overflow-hidden rounded-md border border-slate-300 text-xs">
+            <div className="flex overflow-hidden rounded-md border border-field-300 text-xs">
               {(["all", ...BANNER_COMPANIES] as const).map((c) => (
                 <button
                   key={c}
                   onClick={() => setCompany(c)}
-                  className={`px-3 py-1.5 font-semibold ${company === c ? "bg-slate-900 text-white" : "bg-white text-slate-600"}`}
+                  className={`px-3 py-1.5 font-semibold ${company === c ? "bg-inf-700 text-white" : "bg-white text-field-600"}`}
                 >
                   {c === "all" ? "All" : `C${c}`}
                 </button>
@@ -73,7 +73,7 @@ export default function NcsTab() {
             <select
               value={phase}
               onChange={(e) => setPhase(e.target.value === "all" ? "all" : Number(e.target.value))}
-              className="rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs"
+              className="rounded-md border border-field-300 bg-white px-2 py-1.5 text-xs"
             >
               <option value="all">All phases</option>
               {Object.entries(NCS_PHASES).map(([n, label]) => (
@@ -82,21 +82,21 @@ export default function NcsTab() {
                 </option>
               ))}
             </select>
-            <span className="ml-auto text-xs text-slate-400">
+            <span className="ml-auto text-xs text-field-400">
               {visible.length} of {entries.length}
             </span>
           </div>
 
           <ul className="space-y-2">
             {visible.map((e) => (
-              <li key={e.cadet.id} className="rounded-lg border border-slate-200 bg-white">
+              <li key={e.cadet.id} className="rounded-lg border border-field-200 bg-white">
                 <button onClick={() => setEditing(editing === e.cadet.id ? null : e.cadet.id)} className="w-full px-4 py-3 text-left">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-slate-900">
+                    <span className="text-sm font-semibold text-field-900">
                       {e.cadet.last_name}, {e.cadet.first_name}
-                      <span className="ml-1.5 text-xs font-normal text-slate-500">C{e.cadet.company}</span>
+                      <span className="ml-1.5 text-xs font-normal text-field-500">C{e.cadet.company}</span>
                     </span>
-                    <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                    <span className="shrink-0 rounded bg-field-100 px-1.5 py-0.5 text-[11px] font-semibold text-field-700">
                       Phase {NCS_PHASES[e.progress.phase].split(" · ")[0]}
                     </span>
                   </div>
@@ -107,11 +107,11 @@ export default function NcsTab() {
                     {e.progress.boards_passed_date ? (
                       <span className="text-emerald-700">Passed boards {formatDay(e.progress.boards_passed_date)}</span>
                     ) : e.progress.boards_invited_date ? (
-                      <span className="text-blue-700">Invited to boards {formatDay(e.progress.boards_invited_date)}</span>
+                      <span className="text-inf-700">Invited to boards {formatDay(e.progress.boards_invited_date)}</span>
                     ) : (
-                      <span className="text-slate-500">Not yet invited to boards</span>
+                      <span className="text-field-500">Not yet invited to boards</span>
                     )}
-                    {!e.progress.tracked && <span className="text-slate-400">· not updated yet</span>}
+                    {!e.progress.tracked && <span className="text-field-400">· not updated yet</span>}
                   </div>
                 </button>
                 {editing === e.cadet.id && (
@@ -139,19 +139,19 @@ function Summary({ entries }: { entries: NcsEntry[] }) {
   const invited = entries.filter((e) => e.progress.boards_invited_date).length;
   const pct = Math.round((invited / entries.length) * 100);
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
+    <div className="rounded-lg border border-field-200 bg-white p-4">
       <div className="flex items-baseline justify-between">
-        <span className="text-sm font-bold text-slate-900">Invited to boards</span>
-        <span className="text-sm text-slate-600">
-          <span className="font-bold text-slate-900">{invited}</span> of {entries.length} ({pct}%)
+        <span className="text-sm font-bold text-field-900">Invited to boards</span>
+        <span className="text-sm text-field-600">
+          <span className="font-bold text-field-900">{invited}</span> of {entries.length} ({pct}%)
         </span>
       </div>
-      <div className="mt-2 h-2 overflow-hidden rounded-full bg-blue-100" role="meter" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-        <div className="h-full rounded-full bg-blue-600" style={{ width: `${pct}%` }} />
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-inf-100" role="meter" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className="h-full rounded-full bg-inf-600" style={{ width: `${pct}%` }} />
       </div>
       <table className="mt-3 w-full text-xs" style={{ fontVariantNumeric: "tabular-nums" }}>
         <thead>
-          <tr className="text-slate-500">
+          <tr className="text-field-500">
             <th className="py-1 text-left font-semibold">Phase</th>
             {BANNER_COMPANIES.map((c) => (
               <th key={c} className="w-12 py-1 text-right font-semibold">
@@ -162,7 +162,7 @@ function Summary({ entries }: { entries: NcsEntry[] }) {
         </thead>
         <tbody>
           {Object.entries(NCS_PHASES).map(([n, label]) => (
-            <tr key={n} className="border-t border-slate-100 text-slate-700">
+            <tr key={n} className="border-t border-field-100 text-field-700">
               <td className="py-1">{label}</td>
               {BANNER_COMPANIES.map((c) => (
                 <td key={c} className="py-1 text-right">
@@ -171,7 +171,7 @@ function Summary({ entries }: { entries: NcsEntry[] }) {
               ))}
             </tr>
           ))}
-          <tr className="border-t border-slate-100 text-red-700">
+          <tr className="border-t border-field-100 text-red-700">
             <td className="py-1">Black Stripers</td>
             {BANNER_COMPANIES.map((c) => (
               <td key={c} className="py-1 text-right">
@@ -205,7 +205,7 @@ function ProgressForm({
   const [notes, setNotes] = useState(p.notes ?? "");
   const [error, setError] = useState<string | null>(null);
   const inputClass =
-    "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500";
+    "mt-1 w-full rounded-md border border-field-300 px-3 py-2 text-sm";
 
   return (
     <form
@@ -226,9 +226,9 @@ function ProgressForm({
           setError(err instanceof Error ? err.message : "Could not save.");
         }
       }}
-      className="space-y-3 border-t border-slate-100 px-4 py-3"
+      className="space-y-3 border-t border-field-100 px-4 py-3"
     >
-      <label className="block text-sm font-medium text-slate-700">
+      <label className="block text-sm font-medium text-field-700">
         Phase
         <select value={phase} onChange={(e) => setPhase(Number(e.target.value))} className={inputClass}>
           {Object.entries(NCS_PHASES).map(([n, label]) => (
@@ -240,7 +240,7 @@ function ProgressForm({
       </label>
       <div className="grid grid-cols-2 gap-3">
         {MILESTONES.map((m) => (
-          <label key={m.key} className="block text-xs font-medium text-slate-700">
+          <label key={m.key} className="block text-xs font-medium text-field-700">
             {m.label}
             <input
               type="date"
@@ -251,25 +251,25 @@ function ProgressForm({
           </label>
         ))}
       </div>
-      <label className="flex items-center gap-2 text-sm text-slate-700">
+      <label className="flex items-center gap-2 text-sm text-field-700">
         <input type="checkbox" checked={blackStriper} onChange={(e) => setBlackStriper(e.target.checked)} />
         Black Striper (missed the boards deadline)
       </label>
-      <label className="block text-sm font-medium text-slate-700">
-        Notes <span className="font-normal text-slate-400">(optional)</span>
+      <label className="block text-sm font-medium text-field-700">
+        Notes <span className="font-normal text-field-400">(optional)</span>
         <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className={inputClass} />
       </label>
-      {p.updated_by && <p className="text-[11px] text-slate-400">Last updated by {p.updated_by}</p>}
+      {p.updated_by && <p className="text-[11px] text-field-400">Last updated by {p.updated_by}</p>}
       {error && <p className="text-sm text-red-600">{error}</p>}
       <div className="flex gap-2">
         <button
           type="submit"
           disabled={!canWrite}
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-50"
+          className="rounded-md bg-inf-700 px-4 py-2 text-sm font-semibold text-white hover:bg-inf-800 disabled:opacity-50"
         >
           Save
         </button>
-        <button type="button" onClick={onCancel} className="rounded-md px-4 py-2 text-sm text-slate-600 hover:bg-slate-100">
+        <button type="button" onClick={onCancel} className="rounded-md px-4 py-2 text-sm text-field-600 hover:bg-field-100">
           Cancel
         </button>
       </div>

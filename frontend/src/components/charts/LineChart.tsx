@@ -18,9 +18,9 @@ interface Props {
 }
 
 const MARGIN = { top: 12, right: 52, bottom: 24, left: 36 };
-const GRID = "#e2e8f0";
-const AXIS_TEXT = "#64748b";
-const INK = "#0f172a";
+const GRID = "#D5DCE5";
+const AXIS_TEXT = "#5F6B7C";
+const INK = "#181D25";
 const SURFACE = "#ffffff";
 
 // Round a raw tick step up to 1, 2, 2.5 or 5 x 10^k.
@@ -58,7 +58,7 @@ export default function LineChart({ xLabels, xDetails, series, formatY = String,
 
   const all = series.flatMap((s) => s.values.filter((v): v is number => v !== null));
   if (xLabels.length === 0 || all.length === 0) {
-    return <p className="py-6 text-center text-sm text-slate-400">No data yet.</p>;
+    return <p className="py-6 text-center text-sm text-field-400">No data yet.</p>;
   }
 
   const ticks = ticksFor(zeroBased ? 0 : Math.min(...all), Math.max(...all));
@@ -97,7 +97,7 @@ export default function LineChart({ xLabels, xDetails, series, formatY = String,
 
   return (
     <div>
-      <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+      <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-field-600">
         {series.map((s) => (
           <span key={s.key} className="inline-flex items-center gap-1.5">
             <span className="inline-block h-0.5 w-4 rounded" style={{ background: s.color, height: 2 }} />
@@ -124,7 +124,7 @@ export default function LineChart({ xLabels, xDetails, series, formatY = String,
             ) : null,
           )}
 
-          {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={MARGIN.top} y2={MARGIN.top + plotH} stroke="#94a3b8" strokeWidth={1} />}
+          {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={MARGIN.top} y2={MARGIN.top + plotH} stroke="#8794A6" strokeWidth={1} />}
 
           {series.map((s) => {
             // Break the line at gaps instead of bridging them.
@@ -174,12 +174,12 @@ export default function LineChart({ xLabels, xDetails, series, formatY = String,
 
         {hover !== null && (
           <div
-            className="pointer-events-none absolute top-0 z-10 min-w-[8rem] rounded-md border border-slate-200 bg-white px-2.5 py-2 text-xs shadow-md"
+            className="pointer-events-none absolute top-0 z-10 min-w-[8rem] rounded-md border border-field-200 bg-white px-2.5 py-2 text-xs shadow-md"
             style={tipOnLeft ? { right: width - tipLeft + 10 } : { left: tipLeft + 10 }}
           >
-            <div className="mb-1 font-semibold text-slate-900">{xDetails?.[hover] ?? xLabels[hover]}</div>
+            <div className="mb-1 font-semibold text-field-900">{xDetails?.[hover] ?? xLabels[hover]}</div>
             {series.map((s) => (
-              <div key={s.key} className="flex items-center justify-between gap-3 text-slate-700">
+              <div key={s.key} className="flex items-center justify-between gap-3 text-field-700">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="inline-block h-2 w-2 rounded-full" style={{ background: s.color }} />
                   {s.label}
@@ -193,13 +193,13 @@ export default function LineChart({ xLabels, xDetails, series, formatY = String,
         )}
       </div>
 
-      <button onClick={() => setShowTable(!showTable)} className="mt-1 text-xs text-slate-500 underline hover:text-slate-800">
+      <button onClick={() => setShowTable(!showTable)} className="mt-1 text-xs text-field-500 underline hover:text-field-800">
         {showTable ? "Hide table" : "Show as table"}
       </button>
       {showTable && (
         <table className="mt-2 w-full text-xs" style={{ fontVariantNumeric: "tabular-nums" }}>
           <thead>
-            <tr className="text-left text-slate-500">
+            <tr className="text-left text-field-500">
               <th className="py-1 font-semibold">Week</th>
               {series.map((s) => (
                 <th key={s.key} className="py-1 text-right font-semibold">
@@ -210,7 +210,7 @@ export default function LineChart({ xLabels, xDetails, series, formatY = String,
           </thead>
           <tbody>
             {xLabels.map((label, i) => (
-              <tr key={i} className="border-t border-slate-100 text-slate-700">
+              <tr key={i} className="border-t border-field-100 text-field-700">
                 <td className="py-1">{xDetails?.[i] ?? label}</td>
                 {series.map((s) => (
                   <td key={s.key} className="py-1 text-right">

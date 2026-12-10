@@ -14,14 +14,14 @@ export default class PageErrorBoundary extends Component<{ children: ReactNode }
     if (!this.state.error) return this.props.children;
     const stale = /dynamically imported module|Importing a module script failed|Failed to fetch/i.test(this.state.error.message);
     return (
-      <div className="rounded-lg border border-slate-300 bg-white px-5 py-8 text-center">
-        <p className="text-sm font-semibold text-slate-900">
+      <div className="rounded-lg border border-field-300 bg-white px-5 py-8 text-center">
+        <p className="text-sm font-semibold text-field-900">
           {stale ? "The site was updated since you opened it." : "Something went wrong loading this page."}
         </p>
-        <p className="mt-1 text-xs text-slate-500">Reload to get the latest version. Nothing you saved is lost.</p>
+        <p className="mt-1 text-xs text-field-500">Reload to get the latest version. Nothing you saved is lost.</p>
         <button
           onClick={() => window.location.reload()}
-          className="mt-3 rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
+          className="mt-3 rounded-md bg-inf-700 px-4 py-2 text-sm font-semibold text-white hover:bg-inf-800"
         >
           Reload
         </button>
