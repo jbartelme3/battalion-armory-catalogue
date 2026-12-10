@@ -133,3 +133,22 @@ riflePickup.get("/activity", async (c) => {
     .all<EquipmentHistoryRow>();
   return c.json(results.map(serializeHistory));
 });
+
+// DELETE /api/rifle-pickup/activity/:id — removes a single Rifle Pickup
+// activity log entry (e.g. a mis-scan). This only deletes the history row;
+// it does not change whether the rifle is currently checked out, so use the
+// Cadets/Equipment tabs to actually check a rifle in if that's also needed.
+riflePickup.delete("/activity/:id", async (c) => {
+  const id = Number(c.req.param("id"));
+  const { DB } = c.env;
+
+  const existing = await DB.prepare(
+    "SELECT id FROM equipment_assignment_history WHERE id = ? AND equipment_type = 'infantry_rifle'",
+  )
+    .bind(id)
+    .first();
+  if (!existing) return c.json({ error: "Activity entry not found" }, 404);
+
+  await DB.prepare("DELETE FROM equipment_assignment_history WHERE id = ?").bind(id).run();
+  return c.body(null, 204);
+});

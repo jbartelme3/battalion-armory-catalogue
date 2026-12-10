@@ -96,4 +96,5 @@ export const riflePickupApi = {
       body: JSON.stringify({ cadet_id: cadetId, scanned_id: scannedId }),
     }),
   activity: (limit = 50) => request<HistoryEntry[]>(`/api/rifle-pickup/activity?limit=${limit}`),
+  deleteActivity: (id: number) => request<void>(`/api/rifle-pickup/activity/${id}`, { method: "DELETE" }),
 };

@@ -28,6 +28,8 @@ export default function RiflePickupTab() {
   const [loadingActivity, setLoadingActivity] = useState(true);
 
   const [busyCadetId, setBusyCadetId] = useState<number | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
 
   const scanInputRef = useRef<HTMLInputElement>(null);
 
@@ -142,6 +144,20 @@ export default function RiflePickupTab() {
     }
   }
 
+  async function deleteActivityEntry(id: number) {
+    setConfirmDeleteId(null);
+    setDeletingId(id);
+    try {
+      await riflePickupApi.deleteActivity(id);
+      await loadActivity();
+    } catch (err) {
+      setBanner({ kind: "error", message: err instanceof ApiError ? err.message : "Failed to delete entry." });
+    } finally {
+      setDeletingId(null);
+      focusScan();
+    }
+  }
+
   const resolveMatches = cadets.filter((c) =>
     `${c.first_name} ${c.last_name}`.toLowerCase().includes(resolveSearch.trim().toLowerCase()),
   );
@@ -239,6 +255,7 @@ export default function RiflePickupTab() {
                   <th className="px-4 py-2">Rifle</th>
                   <th className="px-4 py-2">Checked out</th>
                   <th className="px-4 py-2">Checked in</th>
+                  <th className="px-4 py-2"></th>
                 </tr>
               </thead>
               <tbody>
@@ -251,6 +268,36 @@ export default function RiflePickupTab() {
                     <td className="px-4 py-2 text-slate-500">{formatTime(row.checked_out_at)}</td>
                     <td className="px-4 py-2 text-slate-500">
                       {row.checked_in_at ? formatTime(row.checked_in_at) : <span className="text-slate-400">still out</span>}
+                    </td>
+                    <td className="px-4 py-2 text-right">
+                      {confirmDeleteId === row.id ? (
+                        <span className="inline-flex items-center gap-2 text-xs font-medium">
+                          <span className="text-slate-500">Delete?</span>
+                          <button
+                            disabled={deletingId !== null}
+                            onClick={() => deleteActivityEntry(row.id)}
+                            className="text-red-600 hover:text-red-800 disabled:opacity-50"
+                          >
+                            {deletingId === row.id ? "Deleting…" : "Yes"}
+                          </button>
+                          <button
+                            disabled={deletingId !== null}
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="text-slate-500 hover:text-slate-800 disabled:opacity-50"
+                          >
+                            No
+                          </button>
+                        </span>
+                      ) : (
+                        <button
+                          disabled={deletingId !== null}
+                          onClick={() => setConfirmDeleteId(row.id)}
+                          title="Removes this row from the log only; does not check the rifle in."
+                          className="text-xs font-medium text-red-500 hover:text-red-700 disabled:opacity-50"
+                        >
+                          Delete
+                        </button>
+                      )}
                     </td>
                   </tr>
                 ))}
