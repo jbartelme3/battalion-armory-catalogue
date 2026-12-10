@@ -59,7 +59,7 @@ export default function App() {
   }, []);
 
   if (authState === "checking") {
-    return <div className="flex min-h-screen items-center justify-center text-slate-400">Loading…</div>;
+    return <div className="flex min-h-screen items-center justify-center text-field-400">Loading…</div>;
   }
 
   if (authState === "unauthed") {
@@ -72,35 +72,39 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-          <a href="#/" className="text-base font-bold text-slate-900">
+    <div className="min-h-screen">
+      <header className="bg-inf-700 text-field-50">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+          <a href="#/" className="font-stencil text-xl leading-none tracking-wide text-field-50 sm:text-2xl">
             Infantry Battalion Catalogue
           </a>
-          <button onClick={handleLogout} className="text-sm text-slate-500 hover:text-slate-800">
+          <button
+            onClick={handleLogout}
+            className="shrink-0 rounded-md px-2 py-1 text-sm font-medium text-field-200 hover:bg-inf-800 hover:text-white"
+          >
             Log out
           </button>
         </div>
         {section && (
           <div className="mx-auto max-w-5xl px-4">
-            <div className="flex items-center gap-2 pb-2 text-sm">
-              <a href="#/" className="text-slate-500 hover:text-slate-800">
+            <div className="flex items-center gap-2 pb-1 text-sm">
+              <a href="#/" className="font-medium text-field-300 hover:text-field-50">
                 ← Home
               </a>
-              <span className="text-slate-300">/</span>
-              <span className="font-semibold text-slate-900">{section.label}</span>
+              <span className="text-field-400">/</span>
+              <span className="font-semibold text-field-50">{section.label}</span>
             </div>
             {section.subtabs.length > 0 && (
-              <nav className="flex gap-1 overflow-x-auto">
+              <nav className="-mx-1 flex overflow-x-auto">
                 {section.subtabs.map((t) => (
                   <a
                     key={t.id}
                     href={`#/${section.id}/${t.id}`}
-                    className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-semibold ${
+                    aria-current={subtab?.id === t.id ? "page" : undefined}
+                    className={`whitespace-nowrap border-b-[3px] px-3 pb-2 pt-2 text-[15px] font-semibold ${
                       subtab?.id === t.id
-                        ? "border-slate-900 text-slate-900"
-                        : "border-transparent text-slate-500 hover:text-slate-800"
+                        ? "border-brass-400 text-field-50"
+                        : "border-transparent text-field-300 hover:text-field-50"
                     }`}
                   >
                     {t.label}
@@ -108,37 +112,71 @@ export default function App() {
                 ))}
               </nav>
             )}
+            {section.subtabs.length === 0 && <div className="h-2" />}
           </div>
         )}
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-6">
-        {!section && (
-          <div className="flex flex-col gap-3">
-            {SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#/${s.id}`}
-                className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-5 py-5 shadow-sm hover:border-slate-400 active:bg-slate-50"
-              >
-                <div>
-                  <div className="text-base font-bold text-slate-900">{s.label}</div>
-                  <div className="mt-0.5 text-sm text-slate-500">
-                    {s.subtabs.length > 0 ? s.subtabs.map((t) => t.label).join(" · ") : "Coming soon"}
-                  </div>
-                </div>
-                <span className="text-xl text-slate-400">›</span>
-              </a>
-            ))}
-          </div>
-        )}
+        {!section && <StaffBoard />}
         {section && subtab && subtab.render()}
         {section && !subtab && (
-          <div className="rounded-lg border border-dashed border-slate-300 bg-white px-5 py-10 text-center text-sm text-slate-500">
-            Nothing here yet for {section.label}.
+          <div className="rounded-lg border border-dashed border-field-300 px-5 py-10 text-center text-field-500">
+            <p className="font-stencil text-2xl text-field-400">{section.label}</p>
+            <p className="mt-2 text-sm">Nothing has been set up for this office yet.</p>
+            <a href="#/" className="mt-4 inline-block text-sm font-semibold text-inf-600 hover:text-inf-800">
+              Back to home
+            </a>
           </div>
         )}
       </main>
     </div>
+  );
+}
+
+// Home screen: one board listing every staff office, like the duty board by
+// the battalion office door. Offices with tools link straight to each one.
+function StaffBoard() {
+  return (
+    <section aria-labelledby="staff-board-heading">
+      <h1 id="staff-board-heading" className="mb-3 text-sm font-semibold text-field-600">
+        Battalion staff
+      </h1>
+      <ul className="overflow-hidden rounded-lg border border-field-300 bg-field-50">
+        {SECTIONS.map((s) => {
+          const ready = s.subtabs.length > 0;
+          return (
+            <li key={s.id} className={`border-l-4 border-t border-field-200 first:border-t-0 ${ready ? "border-l-inf-600" : "border-l-transparent"}`}>
+              {ready ? (
+                <div className="px-4 py-4 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-5">
+                  <a href={`#/${s.id}`} className="font-stencil text-2xl leading-tight text-field-900 hover:text-inf-700 sm:text-3xl">
+                    {s.label}
+                  </a>
+                  <div className="mt-3 flex flex-wrap gap-2 sm:mt-0 sm:justify-end">
+                    {s.subtabs.map((t) => (
+                      <a
+                        key={t.id}
+                        href={`#/${s.id}/${t.id}`}
+                        className="rounded-md border border-inf-600 bg-white px-3 py-1.5 text-sm font-semibold text-inf-700 hover:bg-inf-600 hover:text-field-50"
+                      >
+                        {t.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <a
+                  href={`#/${s.id}`}
+                  className="flex items-baseline justify-between gap-4 px-4 py-4 hover:bg-field-100 sm:px-5"
+                >
+                  <span className="font-stencil text-2xl leading-tight text-field-400 sm:text-3xl">{s.label}</span>
+                  <span className="shrink-0 text-sm text-field-500">Not set up yet</span>
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

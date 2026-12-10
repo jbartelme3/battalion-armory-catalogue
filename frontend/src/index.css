@@ -1,3 +1,66 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-field-100 font-sans text-field-900 antialiased;
+  }
+
+  input[type="checkbox"] {
+    accent-color: theme("colors.inf.600");
+    width: 1rem;
+    height: 1rem;
+  }
+
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    @apply bg-white text-field-900 placeholder:text-field-400;
+  }
+
+  /* One focus treatment everywhere: a brass outline, keyboard only. */
+  :focus-visible {
+    outline: 2px solid theme("colors.brass.500");
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline-offset: 0;
+    border-color: theme("colors.brass.600");
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Rifle Pickup: the result readout settles in once per scan. */
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.stamp-in {
+  animation: stamp-in 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-in {
+    animation: none;
+  }
+}

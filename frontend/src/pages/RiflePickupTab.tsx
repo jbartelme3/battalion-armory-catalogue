@@ -3,13 +3,21 @@ import { ApiError, cadetsApi, equipmentApi, riflePickupApi, type PickupResult } 
 import type { Cadet, EquipmentItem, HistoryEntry } from "../types";
 import { formatPosition, parseSqliteUtc } from "../types";
 
-type Banner = { kind: "success" | "error" | "warning"; message: string };
+// A scan result. Issues and returns carry the rifle tag, which the readout
+// shows large; everything else is a plain message.
+type Banner = { kind: "success" | "error" | "warning"; message: string; tag?: string; id: number };
 
 const BANNER_STYLES: Record<Banner["kind"], string> = {
-  success: "border-green-300 bg-green-50 text-green-800",
-  error: "border-red-300 bg-red-50 text-red-800",
-  warning: "border-yellow-300 bg-yellow-50 text-yellow-800",
+  success: "border-l-green-600 text-field-900",
+  error: "border-l-red-600 text-red-800",
+  warning: "border-l-brass-500 text-field-900",
 };
+
+let bannerSeq = 0;
+function makeBanner(kind: Banner["kind"], message: string, tag?: string): Banner {
+  bannerSeq += 1;
+  return { kind, message, tag, id: bannerSeq };
+}
 
 function formatTime(sqliteUtc: string): string {
   return parseSqliteUtc(sqliteUtc).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
@@ -70,30 +78,32 @@ export default function RiflePickupTab() {
   function handleResult(result: PickupResult) {
     switch (result.status) {
       case "checked_out":
-        setBanner({ kind: "success", message: `Issued ${result.item.tag} to ${result.cadet.first_name} ${result.cadet.last_name}.` });
+        setBanner(makeBanner("success", `Issued to ${result.cadet.first_name} ${result.cadet.last_name}`, result.item.tag));
         setUnmatchedScanId(null);
         break;
       case "checked_in":
-        setBanner({ kind: "success", message: `Returned ${result.item.tag} from ${result.cadet.first_name} ${result.cadet.last_name}.` });
+        setBanner(makeBanner("success", `Returned by ${result.cadet.first_name} ${result.cadet.last_name}`, result.item.tag));
         setUnmatchedScanId(null);
         break;
       case "ineligible":
-        setBanner({ kind: "error", message: result.reason });
+        setBanner(makeBanner("error", result.reason));
         setUnmatchedScanId(null);
         break;
       case "none_available":
-        setBanner({
-          kind: "warning",
-          message: `No Green/Yellow Company ${result.cadet.company} Infantry Rifles left to issue ${result.cadet.first_name} ${result.cadet.last_name}.`,
-        });
+        setBanner(
+          makeBanner(
+            "warning",
+            `No Green/Yellow Company ${result.cadet.company} Infantry Rifles left to issue ${result.cadet.first_name} ${result.cadet.last_name}.`,
+          ),
+        );
         setUnmatchedScanId(null);
         break;
       case "not_found":
-        setBanner({ kind: "error", message: "Cadet not found." });
+        setBanner(makeBanner("error", "Cadet not found."));
         setUnmatchedScanId(null);
         break;
       case "unmatched":
-        setBanner({ kind: "warning", message: `No cadet is linked to scan “${result.scanned_id}” yet. Look them up below.` });
+        setBanner(makeBanner("warning", `No cadet is linked to scan “${result.scanned_id}” yet. Find them below to link it.`));
         setUnmatchedScanId(result.scanned_id);
         break;
     }
@@ -109,7 +119,7 @@ export default function RiflePickupTab() {
       const result = await riflePickupApi.scan(value);
       handleResult(result);
     } catch (err) {
-      setBanner({ kind: "error", message: err instanceof ApiError ? err.message : "Scan failed." });
+      setBanner(makeBanner("error", err instanceof ApiError ? err.message : "Scan failed. Scan the card again."));
     } finally {
       setScanning(false);
       focusScan();
@@ -137,7 +147,7 @@ export default function RiflePickupTab() {
       const result = await riflePickupApi.link(cadetId, unmatchedScanId);
       handleResult(result);
     } catch (err) {
-      setBanner({ kind: "error", message: err instanceof ApiError ? err.message : "Failed to link scan." });
+      setBanner(makeBanner("error", err instanceof ApiError ? err.message : "Couldn't link the scan. Try again."));
     } finally {
       setBusyCadetId(null);
       focusScan();
@@ -151,7 +161,7 @@ export default function RiflePickupTab() {
       await riflePickupApi.deleteActivity(id);
       await loadActivity();
     } catch (err) {
-      setBanner({ kind: "error", message: err instanceof ApiError ? err.message : "Failed to delete entry." });
+      setBanner(makeBanner("error", err instanceof ApiError ? err.message : "Couldn't delete the entry. Try again."));
     } finally {
       setDeletingId(null);
       focusScan();
@@ -164,20 +174,26 @@ export default function RiflePickupTab() {
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-bold text-slate-900">Rifle Pickup</h2>
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 className="text-xl font-bold text-field-900">Rifle Pickup</h2>
         {availableCount !== null && (
-          <span className="text-sm text-slate-500">
-            {availableCount} Infantry Rifle{availableCount === 1 ? "" : "s"} available to issue
+          <span className="text-sm text-field-600">
+            <span className="tabular font-bold text-field-900">{availableCount}</span> Infantry Rifle
+            {availableCount === 1 ? "" : "s"} ready to issue
           </span>
         )}
       </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white p-5">
+      <div className="rounded-lg bg-inf-800 p-4 sm:p-5">
         <form onSubmit={submitScan}>
-          <label className="block text-xs font-medium text-slate-600">Scan ID</label>
+          <label htmlFor="scan-id" className="block text-sm font-semibold text-field-200">
+            Scan ID card
+          </label>
           <input
+            id="scan-id"
             ref={scanInputRef}
+            inputMode="numeric"
+            autoComplete="off"
             value={scanValue}
             onChange={(e) => setScanValue(e.target.value)}
             onKeyDown={(e) => {
@@ -194,36 +210,49 @@ export default function RiflePickupTab() {
             disabled={scanning}
             autoFocus
             placeholder="Waiting for scan…"
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2.5 text-lg tracking-wide"
+            className="tabular mt-1.5 w-full rounded-md border-2 border-inf-900 px-3 py-3 text-2xl font-semibold tracking-[0.2em] placeholder:text-lg placeholder:font-normal placeholder:tracking-normal disabled:opacity-70"
           />
         </form>
 
         {banner && (
-          <div className={`mt-3 rounded-md border px-3 py-2 text-sm font-medium ${BANNER_STYLES[banner.kind]}`}>{banner.message}</div>
+          <div
+            key={banner.id}
+            role="status"
+            className={`stamp-in mt-3 rounded-md border-l-8 bg-field-50 px-4 py-3 ${BANNER_STYLES[banner.kind]}`}
+          >
+            {banner.tag ? (
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                <span className="tabular font-stencil text-5xl leading-none text-field-900 sm:text-6xl">{banner.tag}</span>
+                <span className="text-lg font-semibold">{banner.message}</span>
+              </div>
+            ) : (
+              <p className="text-base font-semibold">{banner.message}</p>
+            )}
+          </div>
         )}
 
         {unmatchedScanId && (
-          <div className="mt-3 rounded-md border border-slate-200 bg-slate-50 p-3">
-            <p className="text-sm font-semibold text-slate-800">Link scan “{unmatchedScanId}” to a cadet</p>
+          <div className="mt-3 rounded-md bg-field-50 p-3">
+            <p className="text-sm font-semibold text-field-800">Link scan “{unmatchedScanId}” to a cadet</p>
             <input
               value={resolveSearch}
               onChange={(e) => setResolveSearch(e.target.value)}
               placeholder="Search cadets by name…"
-              className="mt-2 w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+              className="mt-2 w-full rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
             />
             <div className="mt-2 max-h-48 space-y-1 overflow-y-auto">
-              {resolveMatches.length === 0 && <p className="text-xs text-slate-400">No matching cadets.</p>}
+              {resolveMatches.length === 0 && <p className="text-xs text-field-400">No matching cadets.</p>}
               {resolveMatches.map((c) => (
                 <button
                   key={c.id}
                   disabled={busyCadetId !== null}
                   onClick={() => resolveUnmatched(c.id)}
-                  className="flex w-full items-center justify-between rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-left text-sm hover:bg-slate-50 disabled:opacity-50"
+                  className="flex w-full items-center justify-between rounded-md border border-field-200 bg-white px-2.5 py-1.5 text-left text-sm hover:bg-field-50 disabled:opacity-50"
                 >
                   <span>
                     {c.first_name} {c.last_name}
                   </span>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-field-500">
                     Co. {c.company} · {formatPosition(c.position)}
                   </span>
                 </button>
@@ -234,7 +263,7 @@ export default function RiflePickupTab() {
                 setUnmatchedScanId(null);
                 focusScan();
               }}
-              className="mt-2 text-xs font-medium text-slate-500 hover:text-slate-800"
+              className="mt-2 text-xs font-medium text-field-500 hover:text-field-800"
             >
               Cancel
             </button>
@@ -243,14 +272,14 @@ export default function RiflePickupTab() {
       </div>
 
       <div className="mt-4">
-        <h3 className="mb-2 text-sm font-semibold text-slate-700">Activity</h3>
-        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
-          {loadingActivity && <p className="px-4 py-3 text-sm text-slate-400">Loading…</p>}
-          {!loadingActivity && activity.length === 0 && <p className="px-4 py-3 text-sm text-slate-400">No activity yet today.</p>}
+        <h3 className="mb-2 text-sm font-semibold text-field-600">Activity</h3>
+        <div className="overflow-x-auto rounded-lg border border-field-300 bg-white">
+          {loadingActivity && <p className="px-4 py-3 text-sm text-field-400">Loading…</p>}
+          {!loadingActivity && activity.length === 0 && <p className="px-4 py-3 text-sm text-field-400">No activity yet today.</p>}
           {!loadingActivity && activity.length > 0 && (
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500">
+                <tr className="border-b border-field-200 text-left text-xs font-semibold text-field-500">
                   <th className="px-4 py-2">Cadet</th>
                   <th className="px-4 py-2">Rifle</th>
                   <th className="px-4 py-2">Checked out</th>
@@ -260,19 +289,19 @@ export default function RiflePickupTab() {
               </thead>
               <tbody>
                 {activity.map((row) => (
-                  <tr key={row.id} className="border-b border-slate-100 last:border-b-0">
-                    <td className="px-4 py-2 text-slate-800">
-                      {row.cadet_name} <span className="text-xs text-slate-400">(Co. {row.cadet_company})</span>
+                  <tr key={row.id} className="border-b border-field-100 last:border-b-0">
+                    <td className="px-4 py-2 text-field-800">
+                      {row.cadet_name} <span className="text-xs text-field-400">(Co. {row.cadet_company})</span>
                     </td>
-                    <td className="px-4 py-2 font-medium text-slate-700">{row.equipment_tag}</td>
-                    <td className="px-4 py-2 text-slate-500">{formatTime(row.checked_out_at)}</td>
-                    <td className="px-4 py-2 text-slate-500">
-                      {row.checked_in_at ? formatTime(row.checked_in_at) : <span className="text-slate-400">still out</span>}
+                    <td className="tabular px-4 py-2 font-semibold text-field-800">{row.equipment_tag}</td>
+                    <td className="tabular whitespace-nowrap px-4 py-2 text-field-600">{formatTime(row.checked_out_at)}</td>
+                    <td className="tabular whitespace-nowrap px-4 py-2 text-field-600">
+                      {row.checked_in_at ? formatTime(row.checked_in_at) : <span className="text-field-400">still out</span>}
                     </td>
                     <td className="px-4 py-2 text-right">
                       {confirmDeleteId === row.id ? (
                         <span className="inline-flex items-center gap-2 text-xs font-medium">
-                          <span className="text-slate-500">Delete?</span>
+                          <span className="text-field-500">Delete?</span>
                           <button
                             disabled={deletingId !== null}
                             onClick={() => deleteActivityEntry(row.id)}
@@ -283,7 +312,7 @@ export default function RiflePickupTab() {
                           <button
                             disabled={deletingId !== null}
                             onClick={() => setConfirmDeleteId(null)}
-                            className="text-slate-500 hover:text-slate-800 disabled:opacity-50"
+                            className="text-field-500 hover:text-field-800 disabled:opacity-50"
                           >
                             No
                           </button>

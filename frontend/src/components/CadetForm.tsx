@@ -91,32 +91,32 @@ export default function CadetForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-lg border border-slate-200 bg-white p-4">
+    <form onSubmit={handleSubmit} className="rounded-lg border border-field-200 bg-white p-4">
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-medium text-slate-600">First name</label>
+          <label className="block text-xs font-medium text-field-600">First name</label>
           <input
             required
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+            className="mt-1 w-full rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-600">Last name</label>
+          <label className="block text-xs font-medium text-field-600">Last name</label>
           <input
             required
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+            className="mt-1 w-full rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-600">Unit (Company)</label>
+          <label className="block text-xs font-medium text-field-600">Unit (Company)</label>
           <select
             value={company}
             onChange={(e) => setCompany(e.target.value as Cadet["company"])}
-            className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+            className="mt-1 w-full rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
           >
             <option value="A">Company A</option>
             <option value="B">Company B</option>
@@ -124,11 +124,11 @@ export default function CadetForm({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-600">Classman</label>
+          <label className="block text-xs font-medium text-field-600">Classman</label>
           <select
             value={classman}
             onChange={(e) => setClassman(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+            className="mt-1 w-full rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
           >
             <option value="">Not set</option>
             {CLASSMEN.map((c) => (
@@ -139,11 +139,11 @@ export default function CadetForm({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-600">Rank</label>
+          <label className="block text-xs font-medium text-field-600">Rank</label>
           <select
             value={rank}
             onChange={(e) => setRank(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+            className="mt-1 w-full rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
           >
             {availableRanks.map((r) => (
               <option key={r} value={r}>
@@ -152,15 +152,15 @@ export default function CadetForm({
             ))}
           </select>
           {availableRanks.length < RANKS.length && (
-            <p className="mt-1 text-xs text-slate-400">Filtered to ranks typical for this classman.</p>
+            <p className="mt-1 text-xs text-field-400">Filtered to ranks typical for this classman.</p>
           )}
         </div>
         <div className="col-span-2">
-          <label className="block text-xs font-medium text-slate-600">Position</label>
+          <label className="block text-xs font-medium text-field-600">Position</label>
           <select
             value={position}
             onChange={(e) => setPosition(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+            className="mt-1 w-full rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
           >
             {availablePositions.map((p) => (
               <option key={p.label} value={p.label}>
@@ -169,35 +169,35 @@ export default function CadetForm({
             ))}
           </select>
           {availablePositions.length < ALL_POSITIONS.length && (
-            <p className="mt-1 text-xs text-slate-400">Filtered to positions typical for this classman.</p>
+            <p className="mt-1 text-xs text-field-400">Filtered to positions typical for this classman.</p>
           )}
         </div>
         <div className="col-span-2">
-          <label className="block text-xs font-medium text-slate-600">Scan ID (for Rifle Pickup)</label>
+          <label className="block text-xs font-medium text-field-600">Scan ID (for Rifle Pickup)</label>
           <input
             value={studentId}
             onChange={(e) => setStudentId(e.target.value)}
             placeholder="Optional: links their ID card for the Rifle Pickup scanner"
-            className="mt-1 w-full max-w-xs rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+            className="mt-1 w-full max-w-xs rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
           />
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-field-400">
             Leave blank to have it captured automatically the first time their ID is scanned and linked on Rifle Pickup.
           </p>
         </div>
       </div>
 
-      <label className="mt-3 flex items-center gap-2 text-sm text-slate-700">
+      <label className="mt-3 flex items-center gap-2 text-sm text-field-700">
         <input type="checkbox" checked={isHonorGuard} onChange={(e) => setIsHonorGuard(e.target.checked)} />
         Member of the Infantry Honor Guard
       </label>
 
       {isHonorGuard && (
         <div className="mt-2">
-          <label className="block text-xs font-medium text-slate-600">Honor Guard rank</label>
+          <label className="block text-xs font-medium text-field-600">Honor Guard rank</label>
           <select
             value={hgRank}
             onChange={(e) => setHgRank(e.target.value)}
-            className="mt-1 w-full max-w-xs rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+            className="mt-1 w-full max-w-xs rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
           >
             <option value="">Not set</option>
             <optgroup label="Leadership (rifle + bayonet exempt)">
@@ -224,12 +224,12 @@ export default function CadetForm({
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-md bg-slate-900 px-4 py-1.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+          className="rounded-md bg-inf-700 px-4 py-1.5 text-sm font-semibold text-white hover:bg-inf-800 disabled:opacity-50"
         >
           {submitting ? "Saving…" : submitLabel}
         </button>
         {onCancel && (
-          <button type="button" onClick={onCancel} className="rounded-md px-4 py-1.5 text-sm font-semibold text-slate-500 hover:text-slate-800">
+          <button type="button" onClick={onCancel} className="rounded-md px-4 py-1.5 text-sm font-semibold text-field-500 hover:text-field-800">
             Cancel
           </button>
         )}

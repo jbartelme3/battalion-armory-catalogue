@@ -122,11 +122,11 @@ export default function EquipmentDetailModal({
     });
 
   return (
-    <div className="fixed inset-0 z-10 flex items-center justify-center bg-slate-900/40 p-4">
+    <div className="fixed inset-0 z-10 flex items-center justify-center bg-field-950/50 p-4">
       <div className="w-full max-w-md rounded-lg bg-white p-5 shadow-xl">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-slate-900">{EQUIPMENT_TYPE_LABELS[item.type]} · {item.tag}</h3>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-700">
+          <h3 className="font-semibold text-field-900">{EQUIPMENT_TYPE_LABELS[item.type]} · {item.tag}</h3>
+          <button onClick={onClose} className="text-field-400 hover:text-field-700">
             ✕
           </button>
         </div>
@@ -144,17 +144,17 @@ export default function EquipmentDetailModal({
           />
 
           <div>
-            <label className="block text-xs font-medium text-slate-600">Condition</label>
+            <label className="block text-xs font-medium text-field-600">Condition</label>
             {autoRed ? (
               <div className="mt-1">
                 <ConditionBadge condition="red" />
-                <span className="ml-2 text-xs text-slate-500">auto-set to Red while the accessory below is missing</span>
+                <span className="ml-2 text-xs text-field-500">auto-set to Red while the accessory below is missing</span>
               </div>
             ) : (
               <select
                 value={condition}
                 onChange={(e) => setCondition(e.target.value as Condition)}
-                className="mt-1 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+                className="mt-1 rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
               >
                 {CONDITIONS.map((c) => (
                   <option key={c} value={c}>
@@ -166,14 +166,14 @@ export default function EquipmentDetailModal({
           </div>
 
           {item.type === "bayonet" && (
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-field-700">
               <input type="checkbox" checked={hasSheath} onChange={(e) => setHasSheath(e.target.checked)} />
               Has sheath
             </label>
           )}
 
           {item.type === "dress_cover" && (
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-field-700">
               <input type="checkbox" checked={hasPompom} onChange={(e) => setHasPompom(e.target.checked)} />
               Has pompom
             </label>
@@ -181,17 +181,17 @@ export default function EquipmentDetailModal({
 
           {item.type === "dress_jacket" && (
             <div>
-              <label className="block text-xs font-medium text-slate-600">Size</label>
+              <label className="block text-xs font-medium text-field-600">Size</label>
               <input
                 value={size}
                 onChange={(e) => setSize(e.target.value)}
-                className="mt-1 w-24 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+                className="mt-1 w-24 rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
               />
             </div>
           )}
 
           {item.type === "infantry_rifle" && (
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-field-700">
               <input type="checkbox" checked={isPsRifle} onChange={(e) => setIsPsRifle(e.target.checked)} />
               PS Rifle (blank-firing, Platoon Sergeant only)
             </label>
@@ -202,21 +202,21 @@ export default function EquipmentDetailModal({
           <button
             type="submit"
             disabled={saving}
-            className="rounded-md bg-slate-900 px-4 py-1.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+            className="rounded-md bg-inf-700 px-4 py-1.5 text-sm font-semibold text-white hover:bg-inf-800 disabled:opacity-50"
           >
             {saving ? "Saving…" : "Save Changes"}
           </button>
         </form>
 
-        <div className="mt-5 border-t border-slate-200 pt-4">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Assignment</p>
-          <p className="mt-1 text-sm text-slate-700">
+        <div className="mt-5 border-t border-field-200 pt-4">
+          <p className="text-xs font-semibold text-field-500">Assignment</p>
+          <p className="mt-1 text-sm text-field-700">
             {item.owner_name ? (
               <>
-                {item.owner_name} <span className="text-slate-400">(Company {item.owner_company})</span>
+                {item.owner_name} <span className="text-field-400">(Company {item.owner_company})</span>
               </>
             ) : (
-              <span className="text-slate-400">Unassigned</span>
+              <span className="text-field-400">Unassigned</span>
             )}
           </p>
 
@@ -226,7 +226,7 @@ export default function EquipmentDetailModal({
                 Unassign
               </button>
             )}
-            <button onClick={() => setShowReassign((v) => !v)} className="text-sm font-medium text-slate-700 hover:text-slate-900">
+            <button onClick={() => setShowReassign((v) => !v)} className="text-sm font-medium text-field-700 hover:text-field-900">
               {showReassign ? "Cancel reassign" : item.owner_cadet_id ? "Reassign to…" : "Assign to…"}
             </button>
           </div>
@@ -237,21 +237,21 @@ export default function EquipmentDetailModal({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search cadets by name…"
-                className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+                className="w-full rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
               />
               <div className="mt-2 max-h-40 space-y-1 overflow-y-auto">
-                {eligibleCadets.length === 0 && <p className="text-xs text-slate-400">No matching cadets.</p>}
+                {eligibleCadets.length === 0 && <p className="text-xs text-field-400">No matching cadets.</p>}
                 {eligibleCadets.map((c) => (
                   <button
                     key={c.id}
                     disabled={saving}
                     onClick={() => reassign(c.id)}
-                    className="flex w-full items-center justify-between rounded-md border border-slate-200 px-2.5 py-1.5 text-left text-sm hover:bg-slate-50"
+                    className="flex w-full items-center justify-between rounded-md border border-field-200 px-2.5 py-1.5 text-left text-sm hover:bg-field-50"
                   >
                     <span>
                       {c.first_name} {c.last_name}
                     </span>
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-field-500">
                       Co. {c.company} · {formatPosition(c.position)}
                     </span>
                   </button>
@@ -263,11 +263,11 @@ export default function EquipmentDetailModal({
 
         <HistorySection variant="equipment" fetchHistory={() => equipmentApi.history(item.id)} />
 
-        <div className="mt-5 flex justify-between border-t border-slate-200 pt-4">
+        <div className="mt-5 flex justify-between border-t border-field-200 pt-4">
           <button onClick={remove} disabled={saving} className="text-sm font-medium text-red-600 hover:text-red-800">
             Remove from catalogue
           </button>
-          <button onClick={onClose} className="text-sm font-medium text-slate-500 hover:text-slate-800">
+          <button onClick={onClose} className="text-sm font-medium text-field-500 hover:text-field-800">
             Close
           </button>
         </div>

@@ -82,19 +82,19 @@ export default function EquipmentTab() {
 
   return (
     <div>
-      <h2 className="mb-4 text-lg font-bold text-slate-900">Equipment</h2>
+      <h2 className="mb-4 text-xl font-bold text-field-900">Equipment</h2>
 
-      <div className="mb-4 rounded-lg border border-slate-200 bg-white p-3">
+      <div className="mb-4 rounded-lg border border-field-200 bg-white p-3">
         <div className="flex items-center gap-2">
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by tag number…"
-            className="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+            className="w-full rounded-md border border-field-300 px-3 py-1.5 text-sm"
           />
           <button
             onClick={() => setShowFilters((v) => !v)}
-            className="whitespace-nowrap rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="whitespace-nowrap rounded-md border border-field-300 px-3 py-1.5 text-sm font-semibold text-field-700 hover:bg-field-50"
           >
             Filters{filterType || filterCondition || filterOwner || filterUnit ? " •" : ""}
           </button>
@@ -105,7 +105,7 @@ export default function EquipmentTab() {
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value as EquipmentType | "")}
-              className="rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+              className="rounded-md border border-field-300 px-2 py-1.5 text-sm"
             >
               <option value="">All types</option>
               {EQUIPMENT_TYPE_ORDER.map((t) => (
@@ -117,7 +117,7 @@ export default function EquipmentTab() {
             <select
               value={filterCondition}
               onChange={(e) => setFilterCondition(e.target.value as Condition | "")}
-              className="rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+              className="rounded-md border border-field-300 px-2 py-1.5 text-sm"
             >
               <option value="">All conditions</option>
               {CONDITIONS.map((c) => (
@@ -126,7 +126,7 @@ export default function EquipmentTab() {
                 </option>
               ))}
             </select>
-            <select value={filterOwner} onChange={(e) => setFilterOwner(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1.5 text-sm">
+            <select value={filterOwner} onChange={(e) => setFilterOwner(e.target.value)} className="rounded-md border border-field-300 px-2 py-1.5 text-sm">
               <option value="">All owners</option>
               <option value="__unassigned__">Unassigned</option>
               {ownerOptions.map((name) => (
@@ -135,7 +135,7 @@ export default function EquipmentTab() {
                 </option>
               ))}
             </select>
-            <select value={filterUnit} onChange={(e) => setFilterUnit(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1.5 text-sm">
+            <select value={filterUnit} onChange={(e) => setFilterUnit(e.target.value)} className="rounded-md border border-field-300 px-2 py-1.5 text-sm">
               <option value="">All units</option>
               <option value="A">Company A</option>
               <option value="B">Company B</option>
@@ -145,14 +145,14 @@ export default function EquipmentTab() {
         )}
 
         {isFiltering && (
-          <button onClick={clearFilters} className="mt-2 text-xs font-medium text-slate-500 hover:text-slate-800">
+          <button onClick={clearFilters} className="mt-2 text-xs font-medium text-field-500 hover:text-field-800">
             Clear search &amp; filters
           </button>
         )}
       </div>
 
       {isFiltering ? (
-        <div className="rounded-lg border border-slate-200 bg-white p-4">
+        <div className="rounded-lg border border-field-200 bg-white p-4">
           <EquipmentResultsTable items={filteredItems} onOpenDetail={setDetailItem} />
         </div>
       ) : (
@@ -160,18 +160,18 @@ export default function EquipmentTab() {
           {SECTIONS.map(({ key, label }) => {
             const isOpen = open === key;
             return (
-              <div key={key} className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+              <div key={key} className="overflow-hidden rounded-lg border border-field-200 bg-white">
                 <button
                   onClick={() => toggle(key)}
-                  className="flex w-full items-center justify-between px-4 py-3 text-left font-semibold text-slate-900 hover:bg-slate-50"
+                  className="flex w-full items-center justify-between px-4 py-3 text-left font-semibold text-field-900 hover:bg-field-50"
                 >
                   <span>{label}</span>
-                  <span className="text-slate-400">{isOpen ? "▲" : "▼"}</span>
+                  <span className="text-field-400">{isOpen ? "▲" : "▼"}</span>
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-slate-200 p-4">
-                    {loading === key && <p className="text-sm text-slate-400">Loading…</p>}
+                  <div className="border-t border-field-200 p-4">
+                    {loading === key && <p className="text-sm text-field-400">Loading…</p>}
                     {loading !== key && key !== "needs_repair" && (
                       <EquipmentTable type={key as EquipmentType} items={items[key] ?? []} onChanged={() => load(key)} />
                     )}

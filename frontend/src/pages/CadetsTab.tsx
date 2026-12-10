@@ -91,10 +91,10 @@ export default function CadetsTab() {
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-bold text-slate-900">Cadets</h2>
+        <h2 className="text-xl font-bold text-field-900">Cadets</h2>
         <button
           onClick={() => setShowAddForm((v) => !v)}
-          className="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-800"
+          className="rounded-md bg-inf-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-inf-800"
         >
           {showAddForm ? "Cancel" : "+ Add Cadet"}
         </button>
@@ -111,17 +111,17 @@ export default function CadetsTab() {
         </div>
       )}
 
-      <div className="mb-4 rounded-lg border border-slate-200 bg-white p-3">
+      <div className="mb-4 rounded-lg border border-field-200 bg-white p-3">
         <div className="flex items-center gap-2">
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search cadets by name…"
-            className="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+            className="w-full rounded-md border border-field-300 px-3 py-1.5 text-sm"
           />
           <button
             onClick={() => setShowFilters((v) => !v)}
-            className="whitespace-nowrap rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="whitespace-nowrap rounded-md border border-field-300 px-3 py-1.5 text-sm font-semibold text-field-700 hover:bg-field-50"
           >
             Filters{filterUnit || filterPosition || filterRank || filterClassman || filterHg ? " •" : ""}
           </button>
@@ -129,7 +129,7 @@ export default function CadetsTab() {
 
         {showFilters && (
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <select value={filterUnit} onChange={(e) => setFilterUnit(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1.5 text-sm">
+            <select value={filterUnit} onChange={(e) => setFilterUnit(e.target.value)} className="rounded-md border border-field-300 px-2 py-1.5 text-sm">
               <option value="">All units</option>
               <option value="A">Company A</option>
               <option value="B">Company B</option>
@@ -138,7 +138,7 @@ export default function CadetsTab() {
             <select
               value={filterPosition}
               onChange={(e) => setFilterPosition(e.target.value)}
-              className="rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+              className="rounded-md border border-field-300 px-2 py-1.5 text-sm"
             >
               <option value="">All positions</option>
               {ALL_POSITIONS.map((p) => (
@@ -147,7 +147,7 @@ export default function CadetsTab() {
                 </option>
               ))}
             </select>
-            <select value={filterRank} onChange={(e) => setFilterRank(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1.5 text-sm">
+            <select value={filterRank} onChange={(e) => setFilterRank(e.target.value)} className="rounded-md border border-field-300 px-2 py-1.5 text-sm">
               <option value="">All ranks</option>
               {RANKS.map((r) => (
                 <option key={r} value={r}>
@@ -158,7 +158,7 @@ export default function CadetsTab() {
             <select
               value={filterClassman}
               onChange={(e) => setFilterClassman(e.target.value)}
-              className="rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+              className="rounded-md border border-field-300 px-2 py-1.5 text-sm"
             >
               <option value="">All classmen</option>
               {CLASSMEN.map((c) => (
@@ -167,7 +167,7 @@ export default function CadetsTab() {
                 </option>
               ))}
             </select>
-            <select value={filterHg} onChange={(e) => setFilterHg(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1.5 text-sm">
+            <select value={filterHg} onChange={(e) => setFilterHg(e.target.value)} className="rounded-md border border-field-300 px-2 py-1.5 text-sm">
               <option value="">Honor Guard: any</option>
               <option value="yes">Honor Guard only</option>
               <option value="no">Non-Honor Guard only</option>
@@ -176,15 +176,15 @@ export default function CadetsTab() {
         )}
 
         {isFiltering && (
-          <button onClick={clearFilters} className="mt-2 text-xs font-medium text-slate-500 hover:text-slate-800">
+          <button onClick={clearFilters} className="mt-2 text-xs font-medium text-field-500 hover:text-field-800">
             Clear search &amp; filters
           </button>
         )}
       </div>
 
       {isFiltering ? (
-        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
-          {filteredCadets.length === 0 && <p className="px-4 py-3 text-sm text-slate-400">No cadets match.</p>}
+        <div className="overflow-hidden rounded-lg border border-field-200 bg-white">
+          {filteredCadets.length === 0 && <p className="px-4 py-3 text-sm text-field-400">No cadets match.</p>}
           {filteredCadets.map((cadet) => (
             <CadetRow key={cadet.id} cadet={cadet} onSelect={() => setSelectedCadetId(cadet.id)} />
           ))}
@@ -195,20 +195,20 @@ export default function CadetsTab() {
             const isOpen = openCompany === company;
             const roster = rosters[company];
             return (
-              <div key={company} className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+              <div key={company} className="overflow-hidden rounded-lg border border-field-200 bg-white">
                 <button
                   onClick={() => toggleCompany(company)}
-                  className="flex w-full items-center justify-between px-4 py-3 text-left font-semibold text-slate-900 hover:bg-slate-50"
+                  className="flex w-full items-center justify-between px-4 py-3 text-left font-semibold text-field-900 hover:bg-field-50"
                 >
                   <span>Company {company}</span>
-                  <span className="text-slate-400">{isOpen ? "▲" : "▼"}</span>
+                  <span className="text-field-400">{isOpen ? "▲" : "▼"}</span>
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-slate-200">
-                    {loading === company && <p className="px-4 py-3 text-sm text-slate-400">Loading…</p>}
+                  <div className="border-t border-field-200">
+                    {loading === company && <p className="px-4 py-3 text-sm text-field-400">Loading…</p>}
                     {roster && roster.length === 0 && (
-                      <p className="px-4 py-3 text-sm text-slate-400">No cadets in Company {company} yet.</p>
+                      <p className="px-4 py-3 text-sm text-field-400">No cadets in Company {company} yet.</p>
                     )}
                     {roster?.map((cadet) => (
                       <CadetRow key={cadet.id} cadet={cadet} onSelect={() => setSelectedCadetId(cadet.id)} />

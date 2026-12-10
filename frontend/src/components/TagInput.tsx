@@ -31,7 +31,7 @@ export default function TagInput({
   if (type === "infantry_rifle") {
     return (
       <div>
-        <label className="block text-xs font-medium text-slate-600">Tag</label>
+        <label className="block text-xs font-medium text-field-600">Tag</label>
         <div className="mt-1 flex items-center gap-1.5">
           <input
             required
@@ -39,14 +39,14 @@ export default function TagInput({
             disabled={disabled}
             onChange={(e) => onNumberChange(e.target.value)}
             placeholder="01"
-            className="w-16 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+            className="w-16 rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
           />
           <select
             required
             value={company ?? ""}
             disabled={disabled}
             onChange={(e) => onCompanyChange?.(e.target.value as RifleCompany)}
-            className="rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+            className="rounded-md border border-field-300 px-2 py-1.5 text-sm"
           >
             <option value="" disabled>
               Co.
@@ -66,20 +66,20 @@ export default function TagInput({
 
   return (
     <div>
-      <label className="block text-xs font-medium text-slate-600">Tag</label>
+      <label className="block text-xs font-medium text-field-600">Tag</label>
       <div className="mt-1 flex items-center gap-1.5">
         {type === "bayonet" ? (
           <select
             value={isBlackSlBayonet ? "black_sl" : "standard"}
             disabled={disabled}
             onChange={(e) => onIsBlackSlBayonetChange?.(e.target.value === "black_sl")}
-            className="rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+            className="rounded-md border border-field-300 px-2 py-1.5 text-sm"
           >
             <option value="standard">Standard ({TAG_PREFIXES.bayonet})</option>
             <option value="black_sl">Black SL ({BAYONET_TAG_PREFIX_BLACK_SL})</option>
           </select>
         ) : (
-          <span className="rounded-md bg-slate-100 px-2 py-1.5 text-sm font-medium text-slate-500">{prefix}</span>
+          <span className="rounded-md bg-field-100 px-2 py-1.5 text-sm font-medium text-field-500">{prefix}</span>
         )}
         <input
           required
@@ -87,7 +87,7 @@ export default function TagInput({
           disabled={disabled}
           onChange={(e) => onNumberChange(e.target.value)}
           placeholder="001"
-          className="w-20 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm"
+          className="w-20 rounded-md border border-field-300 px-2.5 py-1.5 text-sm"
         />
       </div>
     </div>
